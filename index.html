@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌿 Kit de Estudos — Reino Plantae (Caps. 5 e 6)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f8ef;--card:#fff;--borda:#d7e8c9;--texto:#1f3325;--texto2:#41573f;--texto3:#7a8d72;
+  --c1:#8bc34a;--c2:#5fa84a;--c3:#2e7d32;--c4:#14532d;--verde-bg:#e7f5e0;
+  --amarelo:#b8860b;--amarelo-bg:#fdf6e3;--azul:#2670a8;
+  --sombra:0 4px 16px rgba(31,51,37,0.12);--raio:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);font-family:'Nunito',sans-serif;color:var(--texto);min-height:100vh;padding-bottom:50px}
+.header{background:linear-gradient(180deg,var(--c3),var(--c4));color:#f0f7ec;padding:34px 20px 40px;text-align:center;position:relative;overflow:hidden}
+.header .camadas{position:absolute;left:0;right:0;bottom:0;height:11px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c2),var(--c1))}
+.header .emoji-row{font-size:30px;letter-spacing:8px;margin-bottom:8px}
+.header .badge{display:inline-block;background:rgba(255,255,255,.2);padding:4px 14px;border-radius:20px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.header h1{font-family:'Fredoka',sans-serif;font-size:clamp(23px,5.4vw,34px);font-weight:700;margin-bottom:5px}
+.header p{font-size:14px;opacity:.9}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+
+.intro{background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);padding:20px 22px;margin-top:-22px;position:relative;box-shadow:var(--sombra);text-align:center}
+.intro p{font-size:14.5px;color:var(--texto2);line-height:1.65}
+.intro .destaque{color:var(--c3);font-weight:800}
+
+.secao-tit{font-family:'Fredoka',sans-serif;font-size:18px;color:var(--c4);margin:28px 0 14px;display:flex;align-items:center;gap:8px}
+
+/* CRONOGRAMA */
+.cronograma{background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);padding:20px 22px;box-shadow:var(--sombra)}
+.passo{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--borda)}
+.passo:last-child{border-bottom:none}
+.passo-num{flex-shrink:0;width:34px;height:34px;border-radius:50%;background:var(--c3);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Fredoka',sans-serif;font-weight:700;font-size:16px}
+.passo-txt{font-size:14px;color:var(--texto2);line-height:1.5;padding-top:5px}
+.passo-txt b{color:var(--c4)}
+
+/* CARDS MATERIAIS */
+.material{display:block;text-decoration:none;background:var(--card);border:1px solid var(--borda);border-left:6px solid var(--c2);border-radius:var(--raio);padding:18px 20px;margin-bottom:13px;box-shadow:var(--sombra);transition:all .2s;color:inherit}
+.material:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(31,51,37,.16);border-left-color:var(--c3)}
+.material-top{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.material-ico{font-size:30px}
+.material-nome{font-family:'Fredoka',sans-serif;font-size:17px;font-weight:600;color:var(--c4)}
+.material-ordem{margin-left:auto;background:var(--verde-bg);color:var(--c3);font-size:11px;font-weight:800;padding:3px 10px;border-radius:20px}
+.material-desc{font-size:13.5px;color:var(--texto2);line-height:1.55}
+.material-tag{display:inline-block;margin-top:7px;font-size:11px;font-weight:700;color:var(--azul);background:#eaf3fb;padding:2px 9px;border-radius:12px}
+
+/* DICA MÃE */
+.dica-mae{background:var(--amarelo-bg);border:1.5px solid #e7d28a;border-radius:var(--raio);padding:20px 22px;margin-top:14px;box-shadow:var(--sombra)}
+.dica-mae h3{font-family:'Fredoka',sans-serif;font-size:16px;color:#7a5c00;margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.dica-mae p{font-size:13.5px;color:#5a4a10;line-height:1.65;margin-bottom:8px}
+.dica-mae .cod-ex{font-family:'Fredoka',sans-serif;background:#fff;border:1px dashed var(--amarelo);padding:2px 9px;border-radius:7px;font-weight:700;color:var(--c4)}
+.dica-mae ul{padding-left:20px;margin-top:4px}
+.dica-mae li{font-size:13.5px;color:#5a4a10;line-height:1.6;margin-bottom:4px}
+
+.rodape{text-align:center;margin-top:28px;font-size:12px;color:var(--texto3);line-height:1.6}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="emoji-row">🌸🌳🌿🌱</div>
+  <div class="badge">Ciências • 7º ano</div>
+  <h1>Kit de Estudos — Reino Plantae</h1>
+  <p>Capítulo 5 (Briófitas e Pteridófitas) e Capítulo 6 (Gimnospermas e Angiospermas)</p>
+  <div class="camadas"></div>
+</div>
+
+<div class="wrap">
+
+  <div class="intro">
+    <p>Bem-vinda, <span class="destaque">jovem aprendiz</span>! 🌿 Este kit foi montado como um <span class="destaque">jardim em camadas</span>: você vai subir do chão dos musgos até o topo das flores, aprendendo como as plantas conquistaram a Terra. Siga a ordem abaixo para aproveitar melhor — cada material prepara você para o próximo.</p>
+  </div>
+
+  <div class="secao-tit">🗓️ Como estudar (ordem recomendada)</div>
+  <div class="cronograma">
+    <div class="passo"><div class="passo-num">1</div><div class="passo-txt"><b>Leitura Guiada</b> — comece sempre por aqui. Leia cada bloco com calma e responda com suas palavras. É o alicerce de tudo.</div></div>
+    <div class="passo"><div class="passo-num">2</div><div class="passo-txt"><b>Quiz</b> — teste rápido com 15 questões logo após a leitura, para ver o que já ficou na memória.</div></div>
+    <div class="passo"><div class="passo-num">3</div><div class="passo-txt"><b>Resumo</b> — revise os pontos principais, vire as cartas e fixe as pegadinhas e o glossário (reforçando o que o quiz mostrou).</div></div>
+    <div class="passo"><div class="passo-num">4</div><div class="passo-txt"><b>Simulado</b> — o treino final, com 28 questões no estilo da prova. Faça quando se sentir preparada.</div></div>
+  </div>
+
+  <div class="secao-tit">📚 Materiais do kit</div>
+
+  <a class="material" href="ciencias_leitura_guiada.html">
+    <div class="material-top"><span class="material-ico">📖</span><span class="material-nome">Leitura Guiada</span><span class="material-ordem">1º</span></div>
+    <div class="material-desc">11 blocos progressivos com texto + perguntas para responder com suas palavras. Tem resposta modelo, autoavaliação e as 10 pegadinhas no final.</div>
+    <span class="material-tag">Comece por aqui</span>
+  </a>
+
+  <a class="material" href="ciencias_quiz.html">
+    <div class="material-top"><span class="material-ico">✅</span><span class="material-nome">Quiz</span><span class="material-ordem">2º</span></div>
+    <div class="material-desc">15 questões de múltipla escolha logo após a leitura. Ao final, mostra o gabarito comentado e gera um código de liberação.</div>
+    <span class="material-tag">Código: MED-XX-YY</span>
+  </a>
+
+  <a class="material" href="ciencias_resumo.html">
+    <div class="material-top"><span class="material-ico">🌿</span><span class="material-nome">Resumo Interativo</span><span class="material-ordem">3º</span></div>
+    <div class="material-desc">Tudo organizado por grupo (briófitas, pteridófitas, gimnospermas, angiospermas) + glossário. Com cartas que viram, post-its de dica e alertas de pegadinha.</div>
+  </a>
+
+  <a class="material" href="ciencias_simulado.html">
+    <div class="material-top"><span class="material-ico">📝</span><span class="material-nome">Simulado</span><span class="material-ordem">4º</span></div>
+    <div class="material-desc">28 questões no estilo da prova, com situações do dia a dia. Gabarito explica a correta (em verde) e por que cada outra está errada.</div>
+    <span class="material-tag">Código: SIM-XX-YY</span>
+  </a>
+
+  <div class="dica-mae">
+    <h3>💡 Dica para a mãe</h3>
+    <p>O Quiz e o Simulado têm um <b>código de liberação</b> que aparece só depois que a criança termina e confere o gabarito. É a sua forma de saber que ela realmente fez a atividade até o fim.</p>
+    <p>Como ler o código:</p>
+    <ul>
+      <li><span class="cod-ex">MED-12-HK</span> → Quiz concluído, <b>12 acertos</b> (de 15).</li>
+      <li><span class="cod-ex">SIM-22-FW</span> → Simulado concluído, <b>22 acertos</b> (de 28).</li>
+    </ul>
+    <p>O número do meio é a quantidade de acertos; as duas letras finais mudam a cada tentativa (servem só para deixar o código único). O progresso fica salvo no navegador — se fechar e abrir de novo, continua de onde parou. 🌱</p>
+  </div>
+
+  <div class="rodape">
+    🌿 Kit de Estudos — Reino Plantae • Ciências 7º ano<br>
+    Material de revisão fiel ao livro Callis • para qualquer jovem aprendiz
+  </div>
+
+</div>
+
+</body>
+</html>

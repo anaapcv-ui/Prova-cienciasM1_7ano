@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌿 Leitura Guiada — Reino Plantae (Caps. 5 e 6)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f3f8ef;
+  --card: #ffffff;
+  --borda: #d7e8c9;
+  --texto: #1f3325;
+  --texto2: #41573f;
+  --texto3: #7a8d72;
+  --c1: #8bc34a;   /* camada chão - musgos */
+  --c2: #5fa84a;   /* camada média */
+  --c3: #2e7d32;   /* dossel */
+  --c4: #14532d;   /* topo escuro */
+  --verde-bg: #e7f5e0;
+  --vermelho: #c0392b;
+  --vermelho-bg: #fdeceb;
+  --amarelo: #b8860b;
+  --amarelo-bg: #fdf6e3;
+  --azul: #2670a8;
+  --azul-bg: #eaf3fb;
+  --cinza: #6b7280;
+  --cinza-bg: #eef2ec;
+  --sombra: 0 3px 14px rgba(31,51,37,0.10);
+  --raio: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); font-family: 'Nunito', sans-serif; color: var(--texto); min-height: 100vh; }
+
+/* camadas decorativas de fundo */
+body::before {
+  content:''; position: fixed; left:0; right:0; bottom:0; height: 120px; z-index:0;
+  background: linear-gradient(180deg, transparent, rgba(139,195,74,0.10));
+  pointer-events: none;
+}
+
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(180deg, var(--c3) 0%, var(--c4) 100%);
+  color: #f0f7ec;
+  padding: 26px 20px 30px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.header .camadas {
+  position:absolute; left:0; right:0; bottom:0; height:10px;
+  background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3), var(--c2), var(--c1));
+}
+.header h1 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(21px, 5vw, 31px);
+  font-weight: 700;
+  margin-bottom: 4px;
+  position: relative;
+}
+.header p { font-size: 13.5px; opacity: 0.88; position: relative; }
+.header .emoji-row { font-size: 22px; letter-spacing: 6px; margin-bottom: 6px; }
+
+/* ── PAINEL SALVAR ── */
+.painel-salvar {
+  max-width: 760px; margin: 14px auto 0; padding: 0 16px;
+}
+.painel-salvar-inner {
+  background: var(--card);
+  border: 2px solid var(--borda);
+  border-radius: 12px;
+  padding: 10px 15px;
+  display: flex; flex-wrap: wrap; gap: 10px;
+  align-items: center; justify-content: space-between;
+  font-size: 0.86em;
+  box-shadow: var(--sombra);
+}
+.info-salvar { color: var(--texto2); flex: 1; min-width: 200px; }
+.info-salvar b { color: var(--c3); }
+.info-salvar .auto-salvo::before { content: "💾 "; }
+.botoes-salvar { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn-salvar {
+  background: var(--verde-bg);
+  border: 1.5px solid var(--c2);
+  color: var(--c4);
+  padding: 6px 13px; border-radius: 18px;
+  cursor: pointer; font-size: 0.82em; font-weight: 800;
+  transition: all 0.2s; font-family: inherit;
+}
+.btn-salvar:hover { background: var(--c2); color: #fff; transform: translateY(-1px); }
+.btn-salvar.zerar { border-color: #e0a9a3; color: var(--vermelho); background: var(--vermelho-bg); }
+.btn-salvar.zerar:hover { background: var(--vermelho); color: #fff; }
+
+/* ── PROGRESS ── */
+.progress-container {
+  background: var(--card);
+  border-bottom: 1px solid var(--borda);
+  padding: 14px 20px;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: var(--sombra);
+  margin-top: 14px;
+}
+.progress-info {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 8px; font-size: 13px; font-weight: 700; color: var(--texto2);
+  max-width: 760px; margin-left:auto; margin-right:auto;
+}
+.progress-bar { height: 11px; background: var(--cinza-bg); border-radius: 6px; overflow: hidden; max-width:760px; margin:0 auto; }
+.progress-fill {
+  height: 100%; border-radius: 6px; transition: width 0.5s ease;
+  background: linear-gradient(90deg, var(--c1), var(--c3));
+  width: 0%;
+}
+.progress-blocos {
+  display: flex; gap: 5px; margin-top: 10px; justify-content: center; flex-wrap: wrap;
+  max-width: 760px; margin-left:auto; margin-right:auto;
+}
+.progress-dot {
+  width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 800;
+  border: 2px solid var(--borda);
+  background: var(--card); color: var(--texto3);
+  transition: all 0.3s; cursor: pointer;
+}
+.progress-dot.atual { border-color: var(--azul); background: var(--azul-bg); color: var(--azul); transform: scale(1.12); }
+.progress-dot.completo { border-color: var(--c3); background: var(--c3); color: white; }
+.progress-dot.bloqueado { opacity: 0.4; cursor: not-allowed; }
+
+/* ── CONTENT ── */
+.content { max-width: 760px; margin: 0 auto; padding: 20px 16px 50px; position: relative; z-index:1; }
+
+/* ── BLOCO ── */
+.bloco {
+  display: none;
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  overflow: hidden;
+  margin-bottom: 16px;
+  box-shadow: var(--sombra);
+}
+.bloco.visivel { display: block; animation: surgir 0.4s ease; }
+@keyframes surgir { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+.bloco-header {
+  background: linear-gradient(135deg, var(--c2), var(--c4));
+  color: #f0f7ec;
+  padding: 15px 20px;
+  display: flex; align-items: center; gap: 11px;
+}
+.bloco-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  font-family: 'Fredoka', sans-serif; font-size: 15px; font-weight: 700;
+  flex-shrink: 0;
+}
+.bloco-camada {
+  font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+  opacity: 0.85; display:block; margin-bottom: 1px;
+}
+.bloco-titulo { font-family: 'Fredoka', sans-serif; font-size: 16.5px; font-weight: 600; line-height:1.2; }
+
+/* ── TEXTO ── */
+.bloco-texto { padding: 20px; border-bottom: 1px solid var(--borda); }
+.bloco-texto-label {
+  display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--c3);
+  margin-bottom: 11px; border-bottom: 2px solid var(--c1); padding-bottom: 2px;
+}
+.bloco-texto p {
+  font-size: 15px; line-height: 1.75; color: var(--texto);
+  margin-bottom: 11px; text-align: justify;
+}
+.bloco-texto p:last-child { margin-bottom: 0; }
+.bloco-texto strong { color: var(--c4); font-weight: 800; }
+
+/* ── PERGUNTAS ── */
+.bloco-perguntas { padding: 20px; }
+.bloco-perguntas-label {
+  display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--azul);
+  margin-bottom: 14px; border-bottom: 2px solid var(--azul); padding-bottom: 2px;
+}
+.pergunta { margin-bottom: 18px; }
+.pergunta-texto { font-size: 14.5px; font-weight: 700; color: var(--texto); margin-bottom: 8px; line-height: 1.45; }
+.pergunta-campo {
+  width: 100%; min-height: 72px; padding: 11px 14px;
+  border: 2px solid var(--borda); border-radius: 10px;
+  font-family: inherit; font-size: 14px; color: var(--texto);
+  resize: vertical; transition: border-color 0.2s; background: var(--bg);
+}
+.pergunta-campo:focus { outline: none; border-color: var(--azul); background: white; }
+.pergunta-campo.preenchida { border-color: var(--c2); }
+.pergunta-campo:disabled { background: var(--cinza-bg); opacity: 0.75; cursor: not-allowed; }
+
+/* ── RESPOSTA MODELO ── */
+.resposta-modelo {
+  display: none; margin-top: 10px; padding: 12px 14px; border-radius: 10px;
+  background: var(--verde-bg); border-left: 4px solid var(--c2);
+  font-size: 13.5px; line-height: 1.6; color: var(--texto2);
+}
+.resposta-modelo-label {
+  font-weight: 800; font-size: 11px; color: var(--c3);
+  letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px;
+}
+
+/* ── AUTOAVALIAÇÃO ── */
+.autoavaliacao { display: none; margin-top: 10px; gap: 8px; }
+.autoavaliacao.visivel { display: flex; flex-wrap: wrap; }
+.btn-avaliacao {
+  padding: 8px 16px; border: 2px solid var(--borda); border-radius: 10px;
+  font-family: inherit; font-size: 12.5px; font-weight: 800;
+  cursor: pointer; transition: all 0.2s; background: white;
+}
+.btn-avaliacao:hover { transform: translateY(-1px); }
+.btn-avaliacao.acertei { color: var(--c3); border-color: var(--c2); }
+.btn-avaliacao.acertei:hover { background: var(--verde-bg); }
+.btn-avaliacao.acertei.selecionado { background: var(--c3); color: white; }
+.btn-avaliacao.revisar { color: var(--amarelo); border-color: var(--amarelo); }
+.btn-avaliacao.revisar:hover { background: var(--amarelo-bg); }
+.btn-avaliacao.revisar.selecionado { background: var(--amarelo); color: white; }
+
+/* ── AÇÕES ── */
+.bloco-acoes {
+  padding: 16px 20px; border-top: 1px solid var(--borda);
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.btn-conferir {
+  padding: 12px 26px; border: none; border-radius: 10px;
+  font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; transition: all 0.2s;
+}
+.btn-conferir.desabilitado { background: var(--cinza-bg); color: var(--cinza); cursor: not-allowed; }
+.btn-conferir.ativo { background: var(--azul); color: white; box-shadow: 0 4px 12px rgba(38,112,168,0.3); }
+.btn-conferir.ativo:hover { background: #1d5685; transform: translateY(-1px); }
+.btn-proximo {
+  padding: 12px 26px; border: none; border-radius: 10px;
+  font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; transition: all 0.2s;
+  background: var(--c3); color: white; display: none; box-shadow: 0 4px 12px rgba(46,125,50,0.3);
+}
+.btn-proximo:hover { background: var(--c4); transform: translateY(-1px); }
+.aviso-preencher { font-size: 12px; color: var(--vermelho); font-weight: 700; display: none; }
+
+/* ── PEGADINHAS ── */
+.pegadinhas-card {
+  display: none; background: var(--card); border: 2px solid var(--vermelho);
+  border-radius: var(--raio); overflow: hidden; margin-top: 16px; box-shadow: var(--sombra);
+}
+.pegadinhas-card.visivel { display: block; animation: surgir 0.4s ease; }
+.pegadinhas-header {
+  background: var(--vermelho); color: white; padding: 15px 20px;
+  font-family: 'Fredoka', sans-serif; font-size: 17px; font-weight: 600; text-align: center;
+}
+.pegadinhas-body { padding: 20px; }
+.pegadinha-item {
+  padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,0.06);
+  font-size: 14px; line-height: 1.6; color: var(--texto2);
+}
+.pegadinha-item:last-child { border-bottom: none; }
+.pegadinha-item strong { color: var(--vermelho); }
+
+/* ── TABELA COBERTURA ── */
+.cobertura-card {
+  display:none; background: var(--card); border: 1px solid var(--borda);
+  border-radius: var(--raio); overflow: hidden; margin-top: 16px; box-shadow: var(--sombra);
+}
+.cobertura-card.visivel { display:block; animation: surgir 0.4s ease; }
+.cobertura-header {
+  background: var(--c4); color: #f0f7ec; padding: 13px 20px;
+  font-family: 'Fredoka', sans-serif; font-size: 15px; font-weight: 600; text-align:center;
+}
+.cobertura-body { padding: 14px 18px; }
+.cobertura-tabela { width: 100%; border-collapse: collapse; font-size: 13px; }
+.cobertura-tabela th {
+  text-align: left; padding: 8px 6px; color: var(--c3); font-weight: 800;
+  border-bottom: 2px solid var(--c1); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.cobertura-tabela td { padding: 8px 6px; border-bottom: 1px solid var(--cinza-bg); color: var(--texto2); line-height:1.4; }
+.cobertura-tabela td b { color: var(--c4); }
+
+/* ── CONCLUSÃO ── */
+.conclusao {
+  display: none; text-align: center; padding: 38px 20px; background: var(--card);
+  border: 1px solid var(--borda); border-radius: var(--raio); margin-top: 16px; box-shadow: var(--sombra);
+}
+.conclusao.visivel { display: block; animation: surgir 0.4s ease; }
+.conclusao-emoji { font-size: 56px; margin-bottom: 12px; }
+.conclusao-titulo { font-family: 'Fredoka',sans-serif; font-size: 25px; font-weight: 700; margin-bottom: 8px; color: var(--c4); }
+.conclusao-msg { font-size: 14px; color: var(--texto2); line-height: 1.6; margin-bottom: 16px; }
+.conclusao-stats { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-top: 16px; }
+.stat-box { text-align: center; }
+.stat-num { font-size: 34px; font-weight: 800; font-family:'Fredoka',sans-serif; }
+.stat-num.verde { color: var(--c3); }
+.stat-num.amarelo { color: var(--amarelo); }
+.stat-label { font-size: 11px; color: var(--texto3); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+  background: var(--c4); color: white; padding: 12px 22px; border-radius: 30px;
+  font-weight: 700; font-size: 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  opacity: 0; transition: all 0.3s; z-index: 999;
+}
+.toast.visivel { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+@media (max-width: 480px) {
+  .bloco-texto p { font-size: 14px; }
+  .pergunta-campo { min-height: 62px; font-size: 13.5px; }
+  .autoavaliacao { flex-direction: column; }
+  .btn-conferir, .btn-proximo { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="emoji-row">🌸🌳🌿🌱</div>
+  <h1>Leitura Guiada — Jardim em Camadas</h1>
+  <p>Reino Plantae • Cap. 5 (Briófitas e Pteridófitas) e Cap. 6 (Gimnospermas e Angiospermas) • Ciências 7º ano</p>
+  <div class="camadas"></div>
+</div>
+
+<div class="painel-salvar">
+  <div class="painel-salvar-inner">
+    <div class="info-salvar">
+      <span class="auto-salvo">Progresso salvo automaticamente neste navegador.</span><br>
+      Último salvamento: <b id="ultimo-salvar">—</b>
+    </div>
+    <div class="botoes-salvar">
+      <button class="btn-salvar" onclick="exportarProgresso()">📥 Exportar</button>
+      <button class="btn-salvar" onclick="document.getElementById('input-importar').click()">📤 Importar</button>
+      <button class="btn-salvar zerar" onclick="zerarProgresso()">🗑️ Zerar tudo</button>
+      <input type="file" id="input-importar" accept="application/json" style="display:none" onchange="importarProgresso(event)">
+    </div>
+  </div>
+</div>
+
+<div class="progress-container">
+  <div class="progress-info">
+    <span id="progTexto">Bloco 1 de 11</span>
+    <span id="progPct">0%</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+  <div class="progress-blocos" id="progDots"></div>
+</div>
+
+<div class="content" id="conteudo"></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const BLOCOS = [
+  {
+    camada: "🌍 O Chão da Floresta",
+    titulo: "Da água para a terra: a conquista do ambiente terrestre",
+    textos: [
+      "Imagine o planeta Terra há mais de 500 milhões de anos: nenhuma planta na terra firme, só água por todos os lados. Foi nas águas rasas — beiras de rios, lagos e poças — que viviam as <strong>algas verdes</strong>, consideradas as ancestrais de todas as plantas que conhecemos hoje.",
+      "Essas algas ficavam expostas às secas, quando o nível da água baixava. Com o tempo, algumas sofreram <strong>alterações químicas</strong> nas células que as impediam de secar quando ficavam fora da água. Essa novidade permitiu que seus descendentes sobrevivessem em terra firme — um ambiente cheio de vantagens: mais luz do sol, solo rico em sais minerais e bastante gás carbônico.",
+      "Hoje as plantas terrestres são essenciais para a vida: fornecem parte do gás <strong>oxigênio</strong>, são a base da cadeia alimentar, seguram o solo com as raízes, ajudam a manter o clima e servem de abrigo e matéria-prima. Existem mais de 300 mil espécies catalogadas — todas fotossintetizantes, eucariontes e pluricelulares."
+    ],
+    perguntas: [
+      { texto: "De qual grupo de seres vivos as plantas terrestres evoluíram, e onde esses seres viviam?", modelo: "Evoluíram das algas verdes, que viviam em águas rasas, como margens de rios, lagos, mares e poças d'água." },
+      { texto: "Que mudança nas algas permitiu que seus descendentes vivessem fora da água?", modelo: "Alterações químicas nas células que impediam a desidratação (o ressecamento) quando elas ficavam expostas fora da água, durante os períodos de seca." },
+      { texto: "Cite duas vantagens que o ambiente terrestre oferecia para essas plantas.", modelo: "Melhor exposição à luz solar, solo rico em nutrientes minerais e maior quantidade de gás carbônico (basta citar duas)." }
+    ]
+  },
+  {
+    camada: "🌍 O Chão da Floresta",
+    titulo: "Os quatro grupos do Reino Plantae",
+    textos: [
+      "Para organizar a enorme variedade de plantas, os cientistas dividiram o reino Plantae em <strong>quatro grandes grupos</strong>. A separação é feita observando algumas características-chave: a presença ou ausência de <strong>vasos condutores de seiva</strong>, a dependência ou não de <strong>água para a reprodução</strong>, a presença de <strong>estróbilos e sementes</strong>, e a presença de <strong>flores, sementes e frutos</strong>.",
+      "Os quatro grupos são: as <strong>briófitas</strong> (os musgos), as <strong>pteridófitas</strong> (as samambaias), as <strong>gimnospermas</strong> (os pinheiros) e as <strong>angiospermas</strong> (plantas com flores, sementes e frutos, como as árvores frutíferas).",
+      "Uma <strong>árvore filogenética</strong> (ou cladograma) ajuda a entender as relações de parentesco entre eles: a cada ponto de ramificação, surge uma característica nova. A ordem do mais simples ao mais complexo é: algas → briófitas → pteridófitas → gimnospermas → angiospermas. Ou seja, cada grupo carrega as 'novidades' que apareceram antes dele, mais a sua própria."
+    ],
+    perguntas: [
+      { texto: "Quais são os quatro grupos do reino Plantae? Dê um exemplo popular de cada um.", modelo: "Briófitas (musgos), pteridófitas (samambaias), gimnospermas (pinheiros) e angiospermas (plantas com flores e frutos, como árvores frutíferas)." },
+      { texto: "Cite dois critérios usados para classificar as plantas em grupos.", modelo: "Presença ou ausência de vasos condutores de seiva; dependência ou não de água para a reprodução; presença de estróbilos e sementes; presença de flores, sementes e frutos (basta citar dois)." },
+      { texto: "O que cada ponto de ramificação da árvore filogenética representa?", modelo: "O aparecimento de uma nova característica evolutiva naquele grupo de plantas." }
+    ]
+  },
+  {
+    camada: "🌱 Camada do Musgo",
+    titulo: "Briófitas: as primeiras plantas terrestres",
+    textos: [
+      "Você já viu aquele 'tapetinho verde' que cresce em muros úmidos, telhados e ruas de paralelepípedo? São os <strong>musgos</strong>, que pertencem ao grupo das <strong>briófitas</strong> (que inclui também as hepáticas). A palavra vem do grego: <em>brýon</em> = musgo e <em>phytón</em> = planta.",
+      "As briófitas são plantas pequenas, com no máximo poucos centímetros de altura. O motivo desse tamanho mini é que elas são <strong>avasculares</strong>: não possuem vasos condutores de seiva. Assim, a água e os sais minerais passam lentamente de célula em célula, por processos chamados <strong>osmose</strong> e <strong>difusão</strong>. Esse transporte lento limita o crescimento.",
+      "Apesar de pequenas, são muito importantes: ajudam a manter o solo firme (evitando deslizamentos), absorvem grande quantidade de água, formam turfas e atuam como <strong>bioindicadores</strong> de poluição — algumas espécies não sobrevivem em locais poluídos. Elas não têm raízes, caules e folhas verdadeiros; em vez disso, têm estruturas com funções parecidas: <strong>rizoides</strong> (parecem raízes), <strong>cauloide</strong> (parece caule) e <strong>filoides</strong> (parecem folhas)."
+    ],
+    perguntas: [
+      { texto: "Por que as briófitas são tão pequenas (poucos centímetros)?", modelo: "Porque são avasculares (não têm vasos condutores). A água e os sais passam lentamente de célula em célula, por osmose e difusão, e esse transporte lento limita o crescimento da planta." },
+      { texto: "Como a água é transportada no corpo de uma briófita, já que ela não tem vasos?", modelo: "De célula em célula, por meio de dois processos: osmose (passagem de água) e difusão (passagem de sais minerais), de forma lenta." },
+      { texto: "Quais são as três estruturas das briófitas e a que partes elas se assemelham?", modelo: "Rizoides (lembram as raízes), cauloide (lembra o caule) e filoides (lembram as folhas). Mas não são verdadeiros." }
+    ]
+  },
+  {
+    camada: "🌱 Camada do Musgo",
+    titulo: "Reprodução das briófitas e a alternância de gerações",
+    textos: [
+      "As briófitas se reproduzem de duas formas: <strong>sexuada</strong> e <strong>assexuada</strong>. A reprodução sexuada é <strong>dependente da água</strong>: o gameta masculino, chamado <strong>anterozoide</strong>, possui flagelo (uma 'caudinha' que nada) e precisa de um filme de água para chegar até o gameta feminino, a <strong>oosfera</strong>. Quando se unem, ocorre a <strong>fecundação</strong>, que forma o <strong>zigoto</strong>.",
+      "O zigoto se desenvolve e forma o <strong>esporófito</strong>, uma estrutura temporária que cresce sobre a planta feminina e que possui, na ponta, uma <strong>cápsula</strong>. Dentro da cápsula são produzidos os <strong>esporos</strong>. Quando liberados em ambiente favorável, os esporos germinam e originam novos <strong>gametófitos</strong> (a fase que produz gametas).",
+      "Esse vai-e-vem entre duas fases recebe o nome de <strong>alternância de gerações</strong>: a planta alterna entre a fase que produz gametas (gametófito, fase sexuada) e a fase que produz esporos (esporófito, fase assexuada). Atenção: nas briófitas, a fase <strong>duradoura</strong> (que dura mais e é a que vemos como o 'tapetinho verde') é o <strong>gametófito</strong>."
+    ],
+    perguntas: [
+      { texto: "Por que a reprodução das briófitas depende da água?", modelo: "Porque o gameta masculino (anterozoide) tem flagelo e precisa nadar por um filme de água para alcançar o gameta feminino (oosfera) e realizar a fecundação." },
+      { texto: "O que é alternância de gerações?", modelo: "É quando a planta alterna entre duas fases reprodutivas: o gametófito (produz gametas, fase sexuada) e o esporófito (produz esporos, fase assexuada)." },
+      { texto: "Nas briófitas, qual é a fase duradoura: o gametófito ou o esporófito?", modelo: "É o gametófito — a fase que produz gametas e que corresponde ao 'tapetinho verde' que vemos. O esporófito é temporário." }
+    ]
+  },
+  {
+    camada: "🌿 Camada das Samambaias",
+    titulo: "Pteridófitas: as primeiras plantas vasculares",
+    textos: [
+      "As <strong>pteridófitas</strong> — como as samambaias, avencas, cavalinhas e licopódios — deram um grande salto evolutivo: foram as <strong>primeiras plantas vasculares</strong>, ou seja, as primeiras a ter <strong>vasos condutores de seiva</strong>. Esses vasos funcionam como nossas veias e artérias, transportando água e nutrientes por todo o corpo de forma eficiente.",
+      "Por causa desses vasos, as pteridófitas costumam ser <strong>maiores</strong> que as briófitas e possuem <strong>raízes, caules e folhas verdadeiros</strong>. Seu caule é especial: chama-se <strong>rizoma</strong>, cresce na horizontal e fica embaixo da terra. Elas também têm uma fina camada impermeável nas folhas, a <strong>cutícula</strong>, que ajuda a evitar a perda de água.",
+      "Mesmo com todas essas novidades, as pteridófitas ainda <strong>dependem de água para se reproduzir</strong> e vivem em locais úmidos e sombreados. Elas não produzem flores, frutos ou sementes. Existem cerca de 12 mil espécies catalogadas, e elas são muito usadas como plantas ornamentais."
+    ],
+    perguntas: [
+      { texto: "Qual foi a grande novidade evolutiva das pteridófitas em relação às briófitas?", modelo: "Os vasos condutores de seiva (elas são vasculares), que transportam água e nutrientes de forma eficiente por todo o corpo, como nossas veias e artérias." },
+      { texto: "Como se chama o caule típico das pteridófitas e qual sua característica?", modelo: "Chama-se rizoma. É um caule que cresce na horizontal e fica embaixo da terra (subterrâneo)." },
+      { texto: "Apesar de terem vasos, em que aspecto as pteridófitas ainda se parecem com as briófitas?", modelo: "Ainda dependem de água para se reproduzir e por isso vivem em locais úmidos e sombreados; também não produzem flores, frutos nem sementes." }
+    ]
+  },
+  {
+    camada: "🌿 Camada das Samambaias",
+    titulo: "Reprodução das pteridófitas (a samambaia)",
+    textos: [
+      "A reprodução das pteridófitas é parecida com a das briófitas: também tem <strong>alternância de gerações</strong> e ainda depende da água. Mas há uma diferença importante: nas pteridófitas, a fase <strong>duradoura é o esporófito</strong> (o contrário das briófitas!). Na samambaia, o esporófito são justamente as <strong>folhas</strong> que enxergamos.",
+      "Quando a samambaia entra em fase reprodutiva, surgem estruturas de cor escura na parte de trás das folhas, chamadas <strong>soros</strong>. É dentro dos soros que são produzidos os <strong>esporos</strong>. Quando amadurecem, os soros liberam os esporos no ambiente.",
+      "Os esporos caem em solo úmido, germinam e dão origem aos <strong>gametófitos</strong> (masculino e feminino), que ficam escondidos sob o solo — por isso a fase gametofítica não é visível. Nos gametófitos são produzidos os gametas: o anterozoide nada pela água até a oosfera, ocorre a fecundação, forma-se o zigoto e, dele, um novo esporófito (uma nova samambaia)."
+    ],
+    perguntas: [
+      { texto: "Nas pteridófitas, qual é a fase duradoura? Compare com as briófitas.", modelo: "Nas pteridófitas, a fase duradoura é o esporófito (na samambaia, são as folhas que vemos). Já nas briófitas, a fase duradoura é o gametófito. É o contrário." },
+      { texto: "O que são os soros e onde ficam?", modelo: "São estruturas geralmente de cor escura, localizadas na parte de trás das folhas da samambaia. Dentro deles são produzidos os esporos." },
+      { texto: "Por que dizemos que a fase gametofítica da samambaia 'não é visível'?", modelo: "Porque os gametófitos se desenvolvem escondidos sob o solo, então não conseguimos vê-los a olho nu como vemos as folhas (o esporófito)." }
+    ]
+  },
+  {
+    camada: "🌲 Camada dos Pinheiros",
+    titulo: "Gimnospermas: as sementes nuas",
+    textos: [
+      "Chegamos a um marco na história das plantas: as <strong>gimnospermas</strong> foram as <strong>primeiras plantas a conquistar definitivamente a terra firme</strong>, porque não dependem mais de água para se reproduzir. Surgiram há cerca de 380 milhões de anos. A grande novidade foi a <strong>semente</strong> — um embrião protegido e com reserva de alimento.",
+      "A palavra explica bem o grupo: do grego <em>gymnós</em> = nu e <em>spérma</em> = semente. Ou seja, gimnosperma significa 'semente nua' — sementes que <strong>não são protegidas por frutos</strong>. Esse é o ponto-chave do grupo!",
+      "Graças aos vasos condutores e ao caule lenhoso (com tecido de sustentação), as gimnospermas atingem grandes alturas — as sequoias chegam a 100 metros! São adaptadas a climas frio e temperado: o formato de cone e as folhas em forma de agulha evitam o acúmulo de neve e a perda de água. Suas estruturas reprodutoras são os <strong>estróbilos</strong> (ou cones), originados de folhas modificadas. São popularmente chamadas de pinheiros ou coníferas."
+    ],
+    perguntas: [
+      { texto: "Por que se diz que as gimnospermas conquistaram definitivamente o ambiente terrestre?", modelo: "Porque foram as primeiras plantas que não dependem mais de água para se reproduzir, podendo viver em ambientes mais variados e secos." },
+      { texto: "O que significa a palavra 'gimnosperma' e qual a principal característica do grupo?", modelo: "Vem do grego gymnós (nu) + spérma (semente) = 'semente nua'. A principal característica é produzir sementes que NÃO são protegidas por frutos." },
+      { texto: "Como se chamam as estruturas reprodutoras das gimnospermas?", modelo: "Estróbilos (ou cones), que são originados de folhas modificadas." }
+    ]
+  },
+  {
+    camada: "🌲 Camada dos Pinheiros",
+    titulo: "Reprodução das gimnospermas (o pinheiro-do-paraná)",
+    textos: [
+      "Como as gimnospermas não dependem de água, quem faz o transporte do pólen é o <strong>vento</strong> — esse transporte se chama <strong>polinização</strong>. Por isso, elas não gastam energia produzindo estruturas chamativas (como flores coloridas e perfumadas).",
+      "Os cones têm sexos separados: os <strong>cones masculinos</strong> (menores) produzem os <strong>grãos de pólen</strong>, que carregam o gameta masculino; os <strong>cones femininos</strong> (maiores) produzem os <strong>óvulos</strong>, dentro dos quais está a oosfera. O vento leva o pólen até o cone feminino.",
+      "Ao chegar, o grão de pólen forma um <strong>tubo polínico</strong> que cresce até o óvulo, permitindo que o gameta masculino se una à oosfera — é a <strong>fecundação</strong>. Aí se forma a semente dentro do cone feminino, originando a <strong>pinha</strong> (o cone feminino cheio de sementes, os pinhões). Se a semente cair em local favorável, germina e origina uma nova planta; senão, pode ficar dormente por meses ou anos."
+    ],
+    perguntas: [
+      { texto: "Como ocorre a polinização na maioria das gimnospermas?", modelo: "Pelo vento, que transporta os grãos de pólen do cone masculino até o cone feminino. Por isso elas não precisam de estruturas chamativas." },
+      { texto: "Qual a diferença entre os cones masculinos e femininos?", modelo: "Os cones masculinos (menores) produzem os grãos de pólen; os cones femininos (maiores) produzem os óvulos, onde está a oosfera." },
+      { texto: "O que é a pinha?", modelo: "É o estróbilo (cone) feminino cheio de sementes (os pinhões), que se formam após a fecundação. Atenção: a pinha NÃO é fruto." }
+    ]
+  },
+  {
+    camada: "🌸 Camada das Flores",
+    titulo: "Angiospermas: a grande evolução (flores e frutos)",
+    textos: [
+      "As <strong>angiospermas</strong> são o grupo com o <strong>maior número de espécies</strong> e ocupam os mais variados ambientes — desde florestas úmidas até desertos. Surgiram há cerca de 130 milhões de anos. A novidade exclusiva delas, que nenhum outro grupo tem, é a <strong>presença de flores e frutos</strong>.",
+      "A palavra também explica: do grego <em>aggeîon</em> = vaso (referência ao fruto) + <em>spérma</em> = semente. Angiosperma significa 'planta com semente dentro do fruto'. Compare com a gimnosperma ('semente nua'): aqui a semente fica <strong>protegida dentro do fruto</strong>!",
+      "Essas duas estruturas são adaptações poderosas: as <strong>flores</strong> tornam a reprodução mais eficiente (atraindo polinizadores), e os <strong>frutos</strong> protegem as sementes e ajudam a espalhá-las. As angiospermas fornecem alimento, madeira, fibras, remédios, perfumes e muito mais. Elas têm os mesmos órgãos vegetativos das gimnospermas (raiz, caule e folhas), mais flores e frutos."
+    ],
+    perguntas: [
+      { texto: "Qual é a característica exclusiva das angiospermas, que nenhum outro grupo possui?", modelo: "A presença de flores e frutos." },
+      { texto: "O que significa 'angiosperma' e como isso a diferencia da gimnosperma?", modelo: "Significa 'planta com semente dentro do fruto' (aggeîon = vaso/fruto + spérma = semente). Diferente da gimnosperma, cuja semente é 'nua' (sem fruto), a semente da angiosperma fica protegida dentro do fruto." },
+      { texto: "Para que servem as flores e os frutos nas angiospermas?", modelo: "As flores tornam a reprodução mais eficiente (atraem polinizadores). Os frutos protegem as sementes e ajudam a espalhá-las (dispersão)." }
+    ]
+  },
+  {
+    camada: "🌸 Camada das Flores",
+    titulo: "Órgãos vegetativos: raiz, caule e folha",
+    textos: [
+      "Os <strong>órgãos vegetativos</strong> são responsáveis por manter a planta viva, nutrida e hidratada. São três: raiz, caule e folha. A <strong>raiz</strong> tem duas funções principais: fixar a planta no solo e absorver água e sais minerais; algumas também armazenam substâncias (como a cenoura). Suas partes incluem a <strong>coifa</strong> (capuz que protege a ponta) e regiões como a pilífera (com pelos absorventes).",
+      "O <strong>caule</strong> sustenta ramos, folhas, flores e frutos, e conduz a seiva pelos vasos. São dois tipos de vasos: o <strong>xilema</strong>, que leva a <strong>seiva bruta</strong> (água + sais minerais) das raízes até as folhas; e o <strong>floema</strong>, que distribui a <strong>seiva elaborada</strong> (água + açúcares) produzida nas folhas para o resto da planta.",
+      "A <strong>folha</strong> realiza três processos essenciais. Na <strong>fotossíntese</strong>, a clorofila usa luz, gás carbônico e água para produzir glicose (alimento) e gás oxigênio. Na <strong>respiração</strong> (que ocorre dia e noite), a planta usa o oxigênio e a glicose para obter energia. E na <strong>transpiração</strong>, elimina água em forma de vapor. As trocas de gases acontecem por pequenas estruturas chamadas <strong>estômatos</strong>."
+    ],
+    perguntas: [
+      { texto: "Quais são as duas funções principais da raiz?", modelo: "Fixar a planta no solo e absorver água e sais minerais do ambiente. (Algumas também armazenam substâncias.)" },
+      { texto: "Qual a diferença entre o xilema e o floema?", modelo: "O xilema conduz a seiva bruta (água e sais minerais) das raízes até as folhas. O floema distribui a seiva elaborada (água e açúcares), produzida nas folhas, para o resto da planta." },
+      { texto: "Cite os três processos realizados pela folha e o que cada um faz, de forma resumida.", modelo: "Fotossíntese (produz glicose e oxigênio usando luz, CO2 e água), respiração (usa oxigênio e glicose para gerar energia, dia e noite) e transpiração (elimina água em forma de vapor)." }
+    ]
+  },
+  {
+    camada: "🌸 Camada das Flores",
+    titulo: "Reprodução das angiospermas: flor, fruto e semente",
+    textos: [
+      "A <strong>flor</strong> é o órgão responsável pela reprodução sexuada. Suas principais estruturas são: o <strong>estame</strong> (parte masculina, com a antera que produz o pólen) e o <strong>carpelo</strong> (parte feminina, com estigma, estilete e ovário, onde ficam os óvulos). As <strong>pétalas</strong> coloridas e o néctar servem para atrair os polinizadores.",
+      "A <strong>polinização</strong> é o transporte do pólen da antera até o estigma, feito por insetos, pássaros, morcegos, o vento e até seres humanos. Depois, o grão de pólen forma o <strong>tubo polínico</strong>, que cresce até o ovário; lá, o gameta masculino se une à célula feminina — é a <strong>fecundação</strong>, que forma o zigoto.",
+      "Após a fecundação, acontece a 'mágica' do grupo: o <strong>óvulo se transforma em semente</strong> (contendo o embrião) e o <strong>ovário se transforma em fruto</strong>. O fruto protege a semente e ajuda na sua dispersão. As angiospermas também podem se reproduzir de forma <strong>assexuada</strong>, gerando indivíduos geneticamente idênticos a partir de um único vegetal."
+    ],
+    perguntas: [
+      { texto: "Quais são as estruturas masculina e feminina da flor?", modelo: "A masculina é o estame (com a antera, que produz o pólen). A feminina é o carpelo (com estigma, estilete e ovário, onde ficam os óvulos)." },
+      { texto: "Depois da fecundação, em que se transformam o óvulo e o ovário?", modelo: "O óvulo se transforma em semente (com o embrião dentro) e o ovário se transforma em fruto." },
+      { texto: "O que é a polinização e quem pode realizá-la nas angiospermas?", modelo: "É o transporte do grão de pólen da antera até o estigma. Pode ser feita por insetos, pássaros, morcegos, o vento e até seres humanos." }
+    ]
+  }
+];
+
+const PEGADINHAS = [
+  "<strong>Avascular ≠ Vascular:</strong> Briófitas (musgos) NÃO têm vasos condutores; pteridófitas, gimnospermas e angiospermas TÊM. Esse é o divisor de águas mais cobrado.",
+  "<strong>Fase duradoura troca de lugar:</strong> Nas briófitas a fase duradoura é o GAMETÓFITO; nas pteridófitas é o ESPORÓFITO. Cuidado para não inverter!",
+  "<strong>Rizoide ≠ Rizoma:</strong> Rizoide é a estrutura da briófita que lembra raiz. Rizoma é o caule subterrâneo da pteridófita (samambaia). Nomes parecidos, coisas diferentes.",
+  "<strong>Pinha NÃO é fruto:</strong> A pinha é o estróbilo (cone) feminino cheio de sementes. Gimnosperma não tem fruto! Quem tem fruto é só a angiosperma.",
+  "<strong>Pinhão é semente, não fruto:</strong> O pinhão é a semente do pinheiro-do-paraná (gimnosperma). Dizer que é fruto é um erro clássico.",
+  "<strong>Gimnosperma = semente NUA / Angiosperma = semente no FRUTO:</strong> 'Gymnós' = nu; 'Aggeîon' = vaso (fruto). Decore pela origem da palavra.",
+  "<strong>Dependência de água:</strong> Briófitas e pteridófitas dependem de água para reprodução (anterozoide nada). Gimnospermas e angiospermas NÃO dependem (pólen viaja pelo vento ou por animais).",
+  "<strong>Quem tem flor:</strong> SÓ as angiospermas têm flores e frutos. Gimnospermas têm estróbilos/cones, não flores.",
+  "<strong>Xilema x Floema:</strong> Xilema = seiva BRUTA (água + sais, sobe da raiz). Floema = seiva ELABORADA (açúcares, desce da folha). Dica: Xilema 'puXa' a água.",
+  "<strong>Respiração é dia E noite:</strong> A planta respira o tempo todo. A fotossíntese só ocorre com luz. Não confunda os dois processos!"
+];
+
+const COBERTURA = [
+  ["A conquista do ambiente terrestre (algas → terra)", "1"],
+  ["Os 4 grupos do Reino Plantae e critérios de classificação", "2"],
+  ["Briófitas: características, estruturas, avasculares", "3"],
+  ["Reprodução das briófitas + alternância de gerações", "4"],
+  ["Briófitas como bioindicadores", "3"],
+  ["Pteridófitas: vasculares, rizoma, soros, cutícula", "5"],
+  ["Reprodução das pteridófitas (samambaia)", "6"],
+  ["Gimnospermas: surgimento, sementes nuas, estróbilos", "7"],
+  ["Reprodução das gimnospermas (pinheiro-do-paraná, polinização pelo vento)", "8"],
+  ["Angiospermas: flores e frutos, características gerais", "9"],
+  ["Órgãos vegetativos: raiz, caule, folha (partes e funções)", "10"],
+  ["Reprodução sexuada: flor, polinização, fecundação, fruto, semente", "11"],
+  ["Reprodução assexuada das angiospermas", "11"]
+];
+
+const TOTAL = BLOCOS.length;
+const CHAVE_STORAGE = 'kit_ciencias_cap5e6_lg_v1';
+let blocoAtual = 0;
+let blocosCompletos = new Array(TOTAL).fill(false);
+let avaliacoes = [];
+let respostasSalvas = {};
+let finalVisivel = false;
+
+function init() {
+  const dots = document.getElementById('progDots');
+  for (let i = 0; i < TOTAL; i++) {
+    const dot = document.createElement('div');
+    dot.className = `progress-dot ${i === 0 ? 'atual' : 'bloqueado'}`;
+    dot.id = `dot${i}`;
+    dot.textContent = i + 1;
+    dot.onclick = () => irParaBloco(i);
+    dots.appendChild(dot);
+  }
+  const dotP = document.createElement('div');
+  dotP.className = 'progress-dot bloqueado';
+  dotP.id = 'dotP';
+  dotP.textContent = '⚠';
+  dotP.style.fontSize = '12px';
+  dots.appendChild(dotP);
+
+  const carregou = carregarProgresso();
+  if (!carregou) renderizarBloco(0);
+}
+
+function renderizarBloco(idx) {
+  finalVisivel = false;
+  const area = document.getElementById('conteudo');
+  area.innerHTML = '';
+  const b = BLOCOS[idx];
+
+  let html = `<div class="bloco visivel" id="bloco${idx}">
+    <div class="bloco-header">
+      <div class="bloco-num">${idx+1}</div>
+      <div>
+        <span class="bloco-camada">${b.camada}</span>
+        <span class="bloco-titulo">${b.titulo}</span>
+      </div>
+    </div>
+    <div class="bloco-texto">
+      <div class="bloco-texto-label">📖 Texto do Capítulo</div>
+      ${b.textos.map(t => `<p>${t}</p>`).join('')}
+    </div>
+    <div class="bloco-perguntas">
+      <div class="bloco-perguntas-label">✏️ Responda com suas palavras</div>
+      ${b.perguntas.map((p, pi) => `
+        <div class="pergunta" id="perg${idx}_${pi}">
+          <div class="pergunta-texto">${pi+1}. ${p.texto}</div>
+          <textarea class="pergunta-campo" id="campo${idx}_${pi}"
+            placeholder="Escreva sua resposta aqui..."
+            oninput="verificarCampos(${idx})"
+            ${blocosCompletos[idx] ? 'disabled' : ''}></textarea>
+          <div class="resposta-modelo" id="modelo${idx}_${pi}">
+            <div class="resposta-modelo-label">📋 Resposta Modelo</div>
+            ${p.modelo}
+          </div>
+          <div class="autoavaliacao" id="avaliacao${idx}_${pi}">
+            <button class="btn-avaliacao acertei" onclick="avaliar(${idx},${pi},'acertei')">✅ Acertei</button>
+            <button class="btn-avaliacao revisar" onclick="avaliar(${idx},${pi},'revisar')">📝 Preciso revisar</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="bloco-acoes" id="acoes${idx}">
+      <span class="aviso-preencher" id="aviso${idx}">Preencha todas as respostas (mín. 3 letras) antes de conferir.</span>
+      <button class="btn-conferir desabilitado" id="btnConferir${idx}" onclick="conferir(${idx})">Conferir Minhas Respostas</button>
+      <button class="btn-proximo" id="btnProximo${idx}" onclick="proximoBloco(${idx})">
+        ${idx < TOTAL - 1 ? 'Próximo Bloco →' : 'Ver Pegadinhas →'}
+      </button>
+    </div>
+  </div>`;
+  area.innerHTML = html;
+
+  if (blocosCompletos[idx]) {
+    for (let pi = 0; pi < BLOCOS[idx].perguntas.length; pi++) {
+      const campo = document.getElementById(`campo${idx}_${pi}`);
+      const chave = `${idx}_${pi}`;
+      if (respostasSalvas[chave]) {
+        campo.value = respostasSalvas[chave];
+        campo.classList.add('preenchida');
+        campo.disabled = true;
+      }
+      document.getElementById(`modelo${idx}_${pi}`).style.display = 'block';
+      const avalContainer = document.getElementById(`avaliacao${idx}_${pi}`);
+      avalContainer.classList.add('visivel');
+      const avalSalva = avaliacoes.find(a => a.bloco === idx && a.pergunta === pi);
+      if (avalSalva) {
+        if (avalSalva.resultado === 'acertei') avalContainer.querySelector('.acertei').classList.add('selecionado');
+        else avalContainer.querySelector('.revisar').classList.add('selecionado');
+      }
+    }
+    document.getElementById(`btnConferir${idx}`).style.display = 'none';
+    const btnProx = document.getElementById(`btnProximo${idx}`);
+    btnProx.style.display = 'block';
+  }
+
+  atualizarProgresso();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function verificarCampos(idx) {
+  const b = BLOCOS[idx];
+  let todosPreenchidos = true;
+  for (let pi = 0; pi < b.perguntas.length; pi++) {
+    const campo = document.getElementById(`campo${idx}_${pi}`);
+    if (campo.value.trim().length < 3) { todosPreenchidos = false; campo.classList.remove('preenchida'); }
+    else { campo.classList.add('preenchida'); }
+  }
+  const btn = document.getElementById(`btnConferir${idx}`);
+  if (todosPreenchidos) { btn.classList.remove('desabilitado'); btn.classList.add('ativo'); }
+  else { btn.classList.add('desabilitado'); btn.classList.remove('ativo'); }
+}
+
+function conferir(idx) {
+  const b = BLOCOS[idx];
+  for (let pi = 0; pi < b.perguntas.length; pi++) {
+    const campo = document.getElementById(`campo${idx}_${pi}`);
+    if (campo.value.trim().length < 3) { document.getElementById(`aviso${idx}`).style.display = 'block'; return; }
+  }
+  document.getElementById(`aviso${idx}`).style.display = 'none';
+  for (let pi = 0; pi < b.perguntas.length; pi++) {
+    respostasSalvas[`${idx}_${pi}`] = document.getElementById(`campo${idx}_${pi}`).value;
+  }
+  for (let pi = 0; pi < b.perguntas.length; pi++) {
+    document.getElementById(`modelo${idx}_${pi}`).style.display = 'block';
+    document.getElementById(`avaliacao${idx}_${pi}`).classList.add('visivel');
+    document.getElementById(`campo${idx}_${pi}`).disabled = true;
+  }
+  document.getElementById(`btnConferir${idx}`).style.display = 'none';
+  salvarProgresso();
+}
+
+function avaliar(idx, pi, resultado) {
+  const container = document.getElementById(`avaliacao${idx}_${pi}`);
+  container.querySelectorAll('.btn-avaliacao').forEach(b => b.classList.remove('selecionado'));
+  if (resultado === 'acertei') container.querySelector('.acertei').classList.add('selecionado');
+  else container.querySelector('.revisar').classList.add('selecionado');
+
+  const existente = avaliacoes.findIndex(a => a.bloco === idx && a.pergunta === pi);
+  if (existente >= 0) avaliacoes[existente].resultado = resultado;
+  else avaliacoes.push({bloco: idx, pergunta: pi, resultado});
+
+  const b = BLOCOS[idx];
+  const avaliadasNoBloco = avaliacoes.filter(a => a.bloco === idx).length;
+  if (avaliadasNoBloco === b.perguntas.length) document.getElementById(`btnProximo${idx}`).style.display = 'block';
+  salvarProgresso();
+}
+
+function proximoBloco(idx) {
+  blocosCompletos[idx] = true;
+  const dot = document.getElementById(`dot${idx}`);
+  dot.classList.remove('atual'); dot.classList.add('completo');
+
+  if (idx < TOTAL - 1) {
+    blocoAtual = idx + 1;
+    const nextDot = document.getElementById(`dot${blocoAtual}`);
+    nextDot.classList.remove('bloqueado'); nextDot.classList.add('atual');
+    renderizarBloco(blocoAtual);
+  } else {
+    const dotP = document.getElementById('dotP');
+    dotP.classList.remove('bloqueado'); dotP.classList.add('completo');
+    mostrarFinal();
+  }
+  atualizarProgresso();
+  salvarProgresso();
+}
+
+function irParaBloco(idx) {
+  if (idx > blocoAtual && !blocosCompletos[idx]) return;
+  if (blocosCompletos[idx] || idx === blocoAtual) renderizarBloco(idx);
+}
+
+function atualizarProgresso() {
+  const completos = blocosCompletos.filter(b => b).length;
+  const pct = Math.round((completos / TOTAL) * 100);
+  document.getElementById('progTexto').textContent = completos === TOTAL ? '✅ Leitura Guiada Completa!' : `Bloco ${blocoAtual + 1} de ${TOTAL}`;
+  document.getElementById('progPct').textContent = `${pct}%`;
+  document.getElementById('progFill').style.width = `${pct}%`;
+}
+
+function mostrarFinal() {
+  finalVisivel = true;
+  const area = document.getElementById('conteudo');
+  const acertos = avaliacoes.filter(a => a.resultado === 'acertei').length;
+  const revisoes = avaliacoes.filter(a => a.resultado === 'revisar').length;
+
+  let html = `<div class="pegadinhas-card visivel">
+    <div class="pegadinhas-header">⚠️ As 10 Pegadinhas Mais Comuns da Prova</div>
+    <div class="pegadinhas-body">
+      ${PEGADINHAS.map(p => `<div class="pegadinha-item">${p}</div>`).join('')}
+    </div>
+  </div>
+  <div class="cobertura-card visivel">
+    <div class="cobertura-header">🗺️ Mapa de Cobertura — Tópico → Bloco</div>
+    <div class="cobertura-body">
+      <table class="cobertura-tabela">
+        <thead><tr><th>Tópico do conteúdo</th><th>Bloco</th></tr></thead>
+        <tbody>
+          ${COBERTURA.map(c => `<tr><td>${c[0]}</td><td><b>${c[1]}</b></td></tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="conclusao visivel">
+    <div class="conclusao-emoji">🌳🎉</div>
+    <div class="conclusao-titulo">Jardim Completo!</div>
+    <div class="conclusao-msg">Você percorreu todas as camadas do Reino Plantae, do chão dos musgos ao topo das flores. Veja seu resumo de autoavaliação:</div>
+    <div class="conclusao-stats">
+      <div class="stat-box"><div class="stat-num verde">${acertos}</div><div class="stat-label">Acertei</div></div>
+      <div class="stat-box"><div class="stat-num amarelo">${revisoes}</div><div class="stat-label">Preciso revisar</div></div>
+      <div class="stat-box"><div class="stat-num" style="color:var(--azul)">${TOTAL}</div><div class="stat-label">Blocos completos</div></div>
+    </div>
+  </div>`;
+  area.innerHTML = html;
+  document.getElementById('progTexto').textContent = '✅ Leitura Guiada Completa!';
+  document.getElementById('progPct').textContent = '100%';
+  document.getElementById('progFill').style.width = '100%';
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+/* ===== PERSISTÊNCIA ===== */
+function salvarProgresso() {
+  try {
+    const estado = { blocoAtual, blocosCompletos, avaliacoes, respostasSalvas, finalVisivel, dataSalvamento: new Date().toISOString() };
+    localStorage.setItem(CHAVE_STORAGE, JSON.stringify(estado));
+    atualizarRotuloUltimoSalvar(estado.dataSalvamento);
+  } catch (e) { console.error('Erro ao salvar:', e); }
+}
+
+function carregarProgresso() {
+  try {
+    const dado = localStorage.getItem(CHAVE_STORAGE);
+    if (!dado) return false;
+    const estado = JSON.parse(dado);
+    blocoAtual = estado.blocoAtual || 0;
+    blocosCompletos = estado.blocosCompletos || new Array(TOTAL).fill(false);
+    avaliacoes = estado.avaliacoes || [];
+    respostasSalvas = estado.respostasSalvas || {};
+    finalVisivel = estado.finalVisivel || false;
+
+    for (let i = 0; i < TOTAL; i++) {
+      const dot = document.getElementById(`dot${i}`);
+      dot.classList.remove('atual','completo','bloqueado');
+      if (blocosCompletos[i]) dot.classList.add('completo');
+      else if (i === blocoAtual) dot.classList.add('atual');
+      else if (i > blocoAtual) dot.classList.add('bloqueado');
+    }
+    if (finalVisivel) {
+      document.getElementById('dotP').classList.remove('bloqueado');
+      document.getElementById('dotP').classList.add('completo');
+      mostrarFinal();
+    } else {
+      renderizarBloco(blocoAtual);
+    }
+    atualizarRotuloUltimoSalvar(estado.dataSalvamento);
+    return true;
+  } catch (e) { console.error('Erro ao carregar:', e); return false; }
+}
+
+function atualizarRotuloUltimoSalvar(iso) {
+  if (!iso) { document.getElementById('ultimo-salvar').textContent = '—'; return; }
+  const d = new Date(iso);
+  document.getElementById('ultimo-salvar').textContent = `${d.toLocaleDateString('pt-BR')} às ${d.toLocaleTimeString('pt-BR', {hour:'2-digit',minute:'2-digit'})}`;
+}
+
+function mostrarToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('visivel');
+  setTimeout(() => t.classList.remove('visivel'), 2200);
+}
+
+function exportarProgresso() {
+  const dado = localStorage.getItem(CHAVE_STORAGE);
+  if (!dado) { alert('Ainda não há progresso para exportar. Responda pelo menos um bloco primeiro.'); return; }
+  const blob = new Blob([dado], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const data = new Date().toLocaleDateString('pt-BR').replace(/\//g, '-');
+  a.href = url; a.download = `progresso_leitura_ciencias_cap5e6_${data}.json`; a.click();
+  URL.revokeObjectURL(url);
+  mostrarToast('📥 Progresso exportado!');
+}
+
+function importarProgresso(event) {
+  const arquivo = event.target.files[0];
+  if (!arquivo) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      JSON.parse(e.target.result);
+      if (confirm('Isso vai substituir o progresso atual pelo do arquivo. Continuar?')) {
+        localStorage.setItem(CHAVE_STORAGE, e.target.result);
+        mostrarToast('📤 Progresso importado!');
+        setTimeout(() => window.location.reload(), 800);
+      }
+    } catch (err) { alert('Arquivo inválido. Use um arquivo de progresso exportado anteriormente.'); }
+  };
+  reader.readAsText(arquivo);
+  event.target.value = '';
+}
+
+function zerarProgresso() {
+  if (!confirm('Tem certeza? Todo o progresso salvo será apagado e a página vai recarregar do zero.')) return;
+  localStorage.removeItem(CHAVE_STORAGE);
+  mostrarToast('🗑️ Progresso apagado!');
+  setTimeout(() => window.location.reload(), 800);
+}
+
+init();
+</script>
+</body>
+</html>

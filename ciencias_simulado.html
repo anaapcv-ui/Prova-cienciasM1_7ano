@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📝 Simulado — Reino Plantae (Caps. 5 e 6)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f7;--card:#fff;--borda:#cdd6e3;--texto:#1a2433;--texto2:#3d4a5c;--texto3:#7a8699;
+  --azulescuro:#16335c;--azul2:#1f4e8c;--azul-bg:#e8f0fa;
+  --vermelho:#c0392b;--vermelho-bg:#fdeceb;--verde:#2e7d32;--verde-bg:#e7f5e0;
+  --cinza:#6b7280;--cinza-bg:#eceff3;
+  --sombra:0 3px 14px rgba(26,36,51,0.10);--raio:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);font-family:'Nunito',sans-serif;color:var(--texto);min-height:100vh;padding-bottom:40px}
+
+.codigo-barra{display:none;background:var(--vermelho);color:#fff;text-align:center;padding:12px;font-weight:800;font-size:15px;position:sticky;top:0;z-index:200;box-shadow:0 3px 12px rgba(0,0,0,.2)}
+.codigo-barra.visivel{display:block;animation:surgir .4s ease}
+.codigo-barra .cod{font-family:'Fredoka',sans-serif;font-size:20px;letter-spacing:2px;background:rgba(255,255,255,.18);padding:3px 12px;border-radius:8px;display:inline-block;margin-left:6px}
+
+.header{background:linear-gradient(135deg,var(--azulescuro),#0d1f3a);color:#eaf0f8;padding:24px 20px 28px;text-align:center;position:relative;overflow:hidden}
+.header::after{content:'';position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--vermelho)}
+.header h1{font-family:'Fredoka',sans-serif;font-size:clamp(20px,4.6vw,28px);font-weight:700;margin-bottom:3px}
+.header p{font-size:13px;opacity:.85}
+.header .badge{display:inline-block;background:var(--vermelho);color:#fff;font-size:11px;font-weight:800;padding:3px 12px;border-radius:20px;letter-spacing:1px;margin-bottom:8px;text-transform:uppercase}
+
+.painel-salvar{max-width:780px;margin:14px auto 0;padding:0 16px}
+.painel-salvar-inner{background:var(--card);border:2px solid var(--borda);border-radius:12px;padding:10px 15px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:.86em;box-shadow:var(--sombra)}
+.info-salvar{color:var(--texto2);flex:1;min-width:200px}.info-salvar b{color:var(--azul2)}.info-salvar .auto-salvo::before{content:"💾 "}
+.botoes-salvar{display:flex;gap:8px;flex-wrap:wrap}
+.btn-salvar{background:var(--azul-bg);border:1.5px solid var(--azul2);color:var(--azulescuro);padding:6px 13px;border-radius:18px;cursor:pointer;font-size:.82em;font-weight:800;transition:all .2s;font-family:inherit}
+.btn-salvar:hover{background:var(--azul2);color:#fff;transform:translateY(-1px)}
+.btn-salvar.zerar{border-color:#e0a9a3;color:var(--vermelho);background:var(--vermelho-bg)}.btn-salvar.zerar:hover{background:var(--vermelho);color:#fff}
+
+.progresso{max-width:780px;margin:14px auto 0;padding:0 16px;text-align:center;font-weight:800;color:var(--texto2);font-size:13px}
+.barra{max-width:780px;margin:8px auto 0;padding:0 16px}
+.barra-inner{height:10px;background:var(--cinza-bg);border-radius:6px;overflow:hidden}
+.barra-fill{height:100%;background:linear-gradient(90deg,var(--azul2),var(--azulescuro));width:0;transition:width .4s}
+
+.content{max-width:780px;margin:18px auto 0;padding:0 16px}
+.questao{background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);padding:18px;margin-bottom:13px;box-shadow:var(--sombra)}
+.q-num{display:inline-block;background:var(--azulescuro);color:#fff;font-weight:800;font-size:12px;padding:3px 11px;border-radius:20px;margin-bottom:10px;font-family:'Fredoka',sans-serif}
+.q-enun{font-size:14.5px;font-weight:700;line-height:1.5;margin-bottom:12px}
+.q-enun .ctx{display:block;font-weight:400;color:var(--texto2);font-style:italic;margin-bottom:6px;font-size:13.5px}
+.alt{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid var(--borda);border-radius:9px;padding:10px 13px;margin-bottom:7px;cursor:pointer;font-family:inherit;font-size:13.5px;color:var(--texto2);transition:all .15s}
+.alt:hover{border-color:var(--azul2);background:var(--azul-bg)}
+.alt.selecionada{border-color:var(--azul2);background:var(--azul-bg);font-weight:700}
+.alt.correta{border-color:var(--verde);background:var(--verde-bg);font-weight:700;color:var(--texto)}
+.alt.errada-marcada{border-color:var(--vermelho);background:var(--vermelho-bg)}
+.alt.cinza{background:var(--cinza-bg);opacity:.85}
+.alt:disabled{cursor:default}
+.alt .letra{display:inline-flex;width:23px;height:23px;border-radius:50%;background:var(--azul2);color:#fff;align-items:center;justify-content:center;font-weight:800;font-size:12px;margin-right:9px}
+.alt.correta .letra{background:var(--verde)}.alt.errada-marcada .letra{background:var(--vermelho)}.alt.cinza .letra{background:var(--cinza)}
+
+.gabarito{display:none;margin-top:10px;border-radius:10px;overflow:hidden;border:1px solid var(--borda)}
+.gabarito.visivel{display:block}
+.gab-linha{padding:9px 13px;font-size:13px;line-height:1.5;border-bottom:1px solid var(--borda)}
+.gab-linha:last-child{border-bottom:none}
+.gab-linha.certa{background:var(--verde-bg);color:var(--texto)}
+.gab-linha.errada{background:var(--cinza-bg);color:var(--texto2)}
+.gab-linha b{font-weight:800}
+.gab-linha.certa b{color:var(--verde)}
+
+.btn-enviar{display:block;width:100%;max-width:780px;margin:8px auto 0;padding:15px;background:var(--vermelho);color:#fff;border:none;border-radius:12px;font-family:'Fredoka',sans-serif;font-size:17px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(192,57,43,.3);transition:all .2s}
+.btn-enviar:hover{background:#a23227;transform:translateY(-1px)}
+.aviso{max-width:780px;margin:10px auto 0;padding:10px 16px;text-align:center;color:var(--vermelho);font-weight:700;font-size:13px;display:none}
+.aviso.visivel{display:block}
+
+.resultado{display:none;max-width:780px;margin:18px auto 0;padding:0 16px}
+.resultado.visivel{display:block;animation:surgir .4s ease}
+.resultado-card{background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);padding:26px;text-align:center;box-shadow:var(--sombra)}
+.resultado-emoji{font-size:50px}
+.resultado-titulo{font-family:'Fredoka',sans-serif;font-size:24px;font-weight:700;color:var(--azulescuro);margin:6px 0}
+.resultado-score{font-size:40px;font-weight:800;font-family:'Fredoka',sans-serif;color:var(--azul2)}
+.resultado-msg{font-size:14px;color:var(--texto2);margin-top:8px;line-height:1.6}
+.codigo-box{margin-top:18px;background:var(--vermelho-bg);border:2px dashed var(--vermelho);border-radius:12px;padding:16px}
+.codigo-box .lbl{font-size:12px;font-weight:800;color:var(--vermelho);text-transform:uppercase;letter-spacing:1px}
+.codigo-box .cod{font-family:'Fredoka',sans-serif;font-size:30px;font-weight:700;color:var(--azulescuro);letter-spacing:3px;margin-top:6px}
+.codigo-box .obs{font-size:12px;color:var(--texto3);margin-top:8px}
+
+@keyframes surgir{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--azulescuro);color:#fff;padding:12px 22px;border-radius:30px;font-weight:700;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transition:all .3s;z-index:999}
+.toast.visivel{transform:translateX(-50%) translateY(0);opacity:1}
+</style>
+</head>
+<body>
+
+<div class="codigo-barra" id="codigoBarra">🔑 Código de liberação: <span class="cod" id="codBarraTxt"></span></div>
+
+<div class="header">
+  <div class="badge">Simulado Oficial</div>
+  <h1>📝 Simulado — Reino Plantae</h1>
+  <p>Caps. 5 e 6 • 28 questões • Ciências 7º ano</p>
+</div>
+
+<div class="painel-salvar">
+  <div class="painel-salvar-inner">
+    <div class="info-salvar">
+      <span class="auto-salvo">Suas respostas ficam salvas neste navegador.</span><br>
+      Último salvamento: <b id="ultimo-salvar">—</b>
+    </div>
+    <div class="botoes-salvar">
+      <button class="btn-salvar" onclick="exportarProgresso()">📥 Exportar</button>
+      <button class="btn-salvar" onclick="document.getElementById('input-importar').click()">📤 Importar</button>
+      <button class="btn-salvar zerar" onclick="zerarProgresso()">🗑️ Zerar tudo</button>
+      <input type="file" id="input-importar" accept="application/json" style="display:none" onchange="importarProgresso(event)">
+    </div>
+  </div>
+</div>
+
+<div class="progresso"><span id="progTxt">0 de 28 respondidas</span></div>
+<div class="barra"><div class="barra-inner"><div class="barra-fill" id="barraFill"></div></div></div>
+
+<div class="content" id="sim"></div>
+
+<div class="aviso" id="aviso">⚠️ Responda todas as 28 questões antes de enviar!</div>
+<button class="btn-enviar" id="btnEnviar" onclick="enviar()">📤 Enviar Simulado</button>
+
+<div class="resultado" id="resultado"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const QUESTOES=[
+ {e:"As primeiras plantas a habitar a terra firme surgiram a partir de algas que viviam em águas rasas. A adaptação que tornou isso possível foi:",alt:["O surgimento de flores","Alterações químicas que evitavam o ressecamento das células","O aparecimento de frutos","A perda da clorofila"],c:1,
+  exp:["<b>B (correta):</b> mudanças químicas nas células impediam a desidratação fora da água.","A: flores só surgiram muito depois, nas angiospermas.","C: frutos são exclusivos das angiospermas.","D: as plantas mantiveram a clorofila — continuam fotossintetizantes."]},
+ {e:"O reino Plantae é dividido em quatro grupos. A sequência do mais simples ao mais complexo é:",alt:["Angiospermas → gimnospermas → pteridófitas → briófitas","Briófitas → pteridófitas → gimnospermas → angiospermas","Pteridófitas → briófitas → angiospermas → gimnospermas","Gimnospermas → angiospermas → briófitas → pteridófitas"],c:1,
+  exp:["<b>B (correta):</b> briófitas, pteridófitas, gimnospermas e angiospermas, em ordem crescente de complexidade.","A: está na ordem inversa.","C e D: misturam a ordem evolutiva."]},
+ {e:"Os musgos não possuem vasos condutores. Como consequência direta dessa característica, eles:",alt:["São plantas de grande porte","Transportam água lentamente e ficam pequenos","Vivem em desertos","Produzem sementes nuas"],c:1,
+  exp:["<b>B (correta):</b> sem vasos, a água passa lentamente célula a célula, limitando o tamanho.","A: é o contrário — são pequenos.","C: precisam de ambientes úmidos.","D: briófitas não produzem sementes."]},
+ {e:"Em uma briófita, as estruturas chamadas rizoides têm função semelhante à de qual órgão das plantas vasculares?",alt:["Folhas","Raízes","Flores","Frutos"],c:1,
+  exp:["<b>B (correta):</b> os rizoides fixam a planta e lembram raízes (mas não são verdadeiros).","A: as folhas correspondem aos filoides.","C e D: briófitas não têm flores nem frutos."]},
+ {e:"A reprodução sexuada das briófitas depende de água porque:",alt:["A água germina os esporos diretamente","O anterozoide flagelado precisa nadar até a oosfera","A água forma o fruto","Os vasos precisam de água para crescer"],c:1,
+  exp:["<b>B (correta):</b> o gameta masculino (anterozoide) tem flagelo e nada pela água até a oosfera.","A: o esporo germina em solo úmido, mas a dependência é pela fecundação.","C: briófitas não têm fruto.","D: briófitas não têm vasos."]},
+ {e:"Sobre a alternância de gerações nas briófitas, qual é a fase duradoura?",alt:["O esporófito","O gametófito","O zigoto","A cápsula"],c:1,
+  exp:["<b>B (correta):</b> nas briófitas a fase duradoura é o gametófito (o tapetinho verde).","A: o esporófito é a fase duradoura nas pteridófitas, não nas briófitas.","C: o zigoto é uma etapa passageira.","D: a cápsula é parte do esporófito."]},
+ {e:"As briófitas funcionam como bioindicadores porque algumas espécies:",alt:["Crescem mais em locais poluídos","Não sobrevivem em locais com muita poluição","Mudam de cor com o frio","Atraem muitos insetos"],c:1,
+  exp:["<b>B (correta):</b> são sensíveis à poluição e morrem em ambientes contaminados, indicando a qualidade do ar.","A: é o oposto.","C e D: não têm relação com a função de bioindicador."]},
+ {e:"As pteridófitas representam um avanço evolutivo em relação às briófitas porque foram as primeiras a apresentar:",alt:["Flores","Vasos condutores de seiva","Frutos carnosos","Sementes"],c:1,
+  exp:["<b>B (correta):</b> foram as primeiras plantas vasculares.","A: flores são exclusivas das angiospermas.","C: frutos também.","D: sementes só aparecem a partir das gimnospermas."]},
+ {e:"Numa aula de campo, um aluno encontrou uma samambaia e observou um caule horizontal, crescendo embaixo da terra. Esse tipo de caule é chamado de:",alt:["Estipe","Rizoma","Bulbo","Tronco"],c:1,
+  exp:["<b>B (correta):</b> o rizoma é o caule subterrâneo e horizontal da samambaia.","A: estipe é o caule das palmeiras.","C: bulbo é o caule da cebola.","D: tronco é caule lenhoso de árvores."]},
+ {e:"Na parte de trás das folhas de uma samambaia surgem pontos escuros. Essas estruturas, onde se formam os esporos, são chamadas de:",alt:["Soros","Estômatos","Estróbilos","Anteras"],c:0,
+  exp:["<b>A (correta):</b> os soros produzem os esporos da samambaia.","B: estômatos fazem trocas gasosas.","C: estróbilos são das gimnospermas.","D: anteras são da flor das angiospermas."]},
+ {e:"Diferente das briófitas, nas pteridófitas (como a samambaia) a fase duradoura da planta é:",alt:["O gametófito","O esporófito","O anterozoide","O esporo"],c:1,
+  exp:["<b>B (correta):</b> nas pteridófitas a fase duradoura é o esporófito (as folhas que vemos).","A: o gametófito é duradouro nas briófitas e fica escondido no solo na samambaia.","C e D: são etapas/células passageiras."]},
+ {e:"As gimnospermas foram consideradas as primeiras plantas a conquistar definitivamente o ambiente terrestre porque:",alt:["São as maiores plantas","Não dependem mais de água para se reproduzir","Têm flores coloridas","Vivem na água"],c:1,
+  exp:["<b>B (correta):</b> a reprodução independente de água permitiu ocupar ambientes variados.","A: tamanho não define a conquista do ambiente.","C: gimnospermas não têm flores.","D: são plantas terrestres."]},
+ {e:"A palavra 'gimnosperma' significa 'semente nua'. Na prática, isso quer dizer que as sementes:",alt:["Não têm embrião","Não são protegidas por frutos","Não germinam","Ficam dentro de flores"],c:1,
+  exp:["<b>B (correta):</b> a semente fica exposta, sem fruto ao redor.","A: a semente tem embrião sim.","C: as sementes germinam normalmente.","D: gimnospermas não têm flores."]},
+ {e:"Na maioria das gimnospermas, o transporte do grão de pólen até a estrutura feminina é feito pelo(a):",alt:["Vento","Água","Abelha","Morcego"],c:0,
+  exp:["<b>A (correta):</b> a polinização das gimnospermas é, em geral, pelo vento.","B: não dependem de água.","C e D: polinização por animais é mais típica das angiospermas."]},
+ {e:"Um aluno disse: 'comi arroz com pinhão, que é o fruto do pinheiro-do-paraná'. O erro do aluno é que o pinhão, na verdade, é:",alt:["Uma flor","Uma semente","Uma raiz","Uma folha"],c:1,
+  exp:["<b>B (correta):</b> o pinhão é a semente da gimnosperma; gimnosperma não tem fruto.","A: não é flor.","C e D: não é órgão vegetativo."]},
+ {e:"A 'pinha' do pinheiro-do-paraná corresponde a:",alt:["Um fruto carnoso","O estróbilo (cone) feminino cheio de sementes","Uma inflorescência","Um pseudofruto"],c:1,
+  exp:["<b>B (correta):</b> a pinha é o cone feminino repleto de sementes.","A: gimnosperma não forma fruto.","C: inflorescência é conjunto de flores (angiospermas).","D: pseudofruto também é das angiospermas."]},
+ {e:"A característica que está presente APENAS nas angiospermas, e em nenhum outro grupo, é:",alt:["Vasos condutores","Sementes","Flores e frutos","Raízes"],c:2,
+  exp:["<b>C (correta):</b> flores e frutos são exclusivos das angiospermas.","A: vasos existem também em pteridófitas e gimnospermas.","B: sementes existem nas gimnospermas.","D: raízes verdadeiras existem desde as pteridófitas."]},
+ {e:"O nome 'angiosperma' vem de 'vaso' + 'semente'. Isso indica que, nesse grupo, a semente fica:",alt:["Exposta ao ar","Protegida dentro do fruto","Dentro de um cone","Presa na raiz"],c:1,
+  exp:["<b>B (correta):</b> a semente fica protegida dentro do fruto.","A: isso é gimnosperma (semente nua).","C: cones são das gimnospermas.","D: a semente não fica na raiz."]},
+ {e:"Sobre os órgãos vegetativos das angiospermas, qual associação está correta?",alt:["Raiz — fazer fotossíntese","Caule — sustentar a planta e conduzir seiva","Folha — fixar a planta no solo","Raiz — atrair polinizadores"],c:1,
+  exp:["<b>B (correta):</b> o caule sustenta e conduz a seiva.","A: a fotossíntese ocorre na folha.","C: a fixação é função da raiz.","D: atrair polinizadores é função das pétalas da flor."]},
+ {e:"Numa planta, o xilema e o floema têm funções diferentes. O xilema é responsável por transportar:",alt:["Açúcares das folhas para o resto da planta","Água e sais minerais das raízes até as folhas","Oxigênio para o ar","Pólen até o estigma"],c:1,
+  exp:["<b>B (correta):</b> o xilema conduz a seiva bruta (água + sais), subindo da raiz.","A: isso é função do floema (seiva elaborada).","C: trocas gasosas ocorrem pelos estômatos.","D: o pólen é levado por agentes polinizadores."]},
+ {e:"A fotossíntese e a respiração são processos diferentes. Sobre a respiração das plantas, é correto afirmar que ela:",alt:["Só ocorre durante o dia","Ocorre o tempo todo, dia e noite","Só ocorre quando há luz","Não acontece nas folhas"],c:1,
+  exp:["<b>B (correta):</b> a planta respira o tempo todo, independentemente da luz.","A e C: confundem com a fotossíntese, que precisa de luz.","D: a respiração também acontece nas folhas."]},
+ {e:"Numa flor, a estrutura masculina, responsável por produzir os grãos de pólen, é o:",alt:["Carpelo","Estame","Ovário","Estigma"],c:1,
+  exp:["<b>B (correta):</b> o estame (com a antera) produz o pólen.","A: o carpelo é a estrutura feminina.","C e D: ovário e estigma fazem parte do carpelo (feminino)."]},
+ {e:"Após a fecundação nas angiospermas, ocorre uma transformação importante. Qual está correta?",alt:["O ovário vira semente e o óvulo vira fruto","O óvulo vira semente e o ovário vira fruto","A pétala vira fruto","O estigma vira semente"],c:1,
+  exp:["<b>B (correta):</b> óvulo → semente; ovário → fruto.","A: está invertida.","C e D: pétala e estigma não originam fruto/semente."]},
+ {e:"A banana se forma sem fecundação e não possui sementes. Por isso, ela é classificada como fruto:",alt:["Seco","Carnoso com caroço","Partenocárpico","Pseudofruto"],c:2,
+  exp:["<b>C (correta):</b> fruto partenocárpico se desenvolve sem fecundação e não tem sementes.","A: a banana é carnosa, não seca.","B: caroço indica uma semente — não é o caso.","D: pseudofruto não vem do ovário; a banana vem."]},
+ {e:"O caju, a maçã e o morango são exemplos de estruturas comestíveis que NÃO se originam do ovário. Por isso são chamados de:",alt:["Frutos carnosos","Pseudofrutos","Frutos secos","Sementes"],c:1,
+  exp:["<b>B (correta):</b> pseudofrutos não vêm do ovário (vêm de outra parte da flor).","A: fruto carnoso verdadeiro vem do ovário.","C: não são secos.","D: não são sementes."]},
+ {e:"Observe as características: planta sem flores, polinizada pelo vento, sem frutos, mas com sementes. A que grupo ela pertence?",alt:["Briófitas","Pteridófitas","Gimnospermas","Angiospermas"],c:2,
+  exp:["<b>C (correta):</b> sementes + sem fruto + polinização pelo vento = gimnospermas.","A: briófitas não têm sementes.","B: pteridófitas não têm sementes.","D: angiospermas têm flores e frutos."]},
+ {e:"Considere uma planta sem flores, sem sementes e sem frutos, que depende de água para a reprodução e tem vasos condutores. Esse é o perfil das:",alt:["Briófitas","Pteridófitas","Gimnospermas","Angiospermas"],c:1,
+  exp:["<b>B (correta):</b> com vasos, mas ainda sem semente e dependente de água = pteridófitas.","A: briófitas não têm vasos.","C e D: gimnospermas e angiospermas têm sementes e não dependem de água."]},
+ {e:"Numa árvore evolutiva (cladograma), a característica que separa as gimnospermas e angiospermas das pteridófitas e briófitas é o aparecimento de:",alt:["Vasos condutores","Sementes","Clorofila","Rizoides"],c:1,
+  exp:["<b>B (correta):</b> a semente é a novidade que une gimnospermas e angiospermas, separando-as dos grupos sem semente.","A: vasos já existiam nas pteridófitas.","C: clorofila existe em todas.","D: rizoides são das briófitas."]}
+];
+
+const TOTAL=QUESTOES.length;
+const CHAVE_STORAGE='kit_ciencias_cap5e6_simulado_v1';
+let respostas=new Array(TOTAL).fill(null);
+let enviado=false;
+let codigoFinal=null;
+
+function render(){
+  document.getElementById('sim').innerHTML=QUESTOES.map((q,i)=>`
+   <div class="questao" id="q${i}">
+     <span class="q-num">Questão ${i+1}</span>
+     <div class="q-enun">${q.e}</div>
+     ${q.alt.map((a,j)=>`<button class="alt" id="alt${i}_${j}" onclick="selecionar(${i},${j})"><span class="letra">${String.fromCharCode(65+j)}</span>${a}</button>`).join('')}
+     <div class="gabarito" id="gab${i}"></div>
+   </div>`).join('');
+}
+function selecionar(i,j){
+  if(enviado)return;
+  respostas[i]=j;
+  for(let k=0;k<QUESTOES[i].alt.length;k++)document.getElementById(`alt${i}_${k}`).classList.remove('selecionada');
+  document.getElementById(`alt${i}_${j}`).classList.add('selecionada');
+  atualizarProgresso();salvarProgresso();
+}
+function atualizarProgresso(){
+  const n=respostas.filter(r=>r!==null).length;
+  document.getElementById('progTxt').textContent=`${n} de ${TOTAL} respondidas`;
+  document.getElementById('barraFill').style.width=(n/TOTAL*100)+'%';
+}
+function gerarCodigo(ac){
+  const letras='ABCDEFGHJKLMNPQRSTUVWXYZ';
+  let s='';for(let i=0;i<2;i++)s+=letras[Math.floor(Math.random()*letras.length)];
+  return `SIM-${String(ac).padStart(2,'0')}-${s}`;
+}
+function enviar(){
+  if(enviado)return;
+  if(respostas.includes(null)){document.getElementById('aviso').classList.add('visivel');window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});return;}
+  document.getElementById('aviso').classList.remove('visivel');
+  enviado=true;
+  let ac=0;
+  QUESTOES.forEach((q,i)=>{
+    const acertou=respostas[i]===q.c; if(acertou)ac++;
+    for(let j=0;j<q.alt.length;j++){
+      const b=document.getElementById(`alt${i}_${j}`);
+      b.disabled=true;b.classList.remove('selecionada');
+      if(j===q.c)b.classList.add('correta');
+      else if(j===respostas[i])b.classList.add('errada-marcada');
+      else b.classList.add('cinza');
+    }
+    const gab=document.getElementById(`gab${i}`);
+    gab.classList.add('visivel');
+    gab.innerHTML=q.exp.map((linha,idx)=>{
+      const ehCerta=idx===0;
+      return `<div class="gab-linha ${ehCerta?'certa':'errada'}">${linha}</div>`;
+    }).join('');
+  });
+  if(!codigoFinal)codigoFinal=gerarCodigo(ac);
+  mostrarResultado(ac);
+  document.getElementById('btnEnviar').style.display='none';
+  salvarProgresso();
+}
+function mostrarResultado(ac){
+  const pct=Math.round(ac/TOTAL*100);
+  let emoji,titulo,msg;
+  if(pct>=80){emoji='🌳';titulo='Excelente!';msg='Você está muito bem preparada para a prova de Ciências!';}
+  else if(pct>=60){emoji='🌿';titulo='Bom trabalho!';msg='Revise as questões em cinza e volte ao Resumo nos pontos que errou.';}
+  else{emoji='🌱';titulo='Bora revisar!';msg='Releia a Leitura Guiada e o Resumo. Depois refaça o simulado — você vai melhorar muito!';}
+  document.getElementById('codBarraTxt').textContent=codigoFinal;
+  document.getElementById('codigoBarra').classList.add('visivel');
+  const r=document.getElementById('resultado');
+  r.innerHTML=`<div class="resultado-card">
+    <div class="resultado-emoji">${emoji}</div>
+    <div class="resultado-titulo">${titulo}</div>
+    <div class="resultado-score">${ac}/${TOTAL}</div>
+    <div class="resultado-msg">${msg}</div>
+    <div class="codigo-box">
+      <div class="lbl">🔑 Código de liberação (mostre para a mãe)</div>
+      <div class="cod">${codigoFinal}</div>
+      <div class="obs">O número do meio mostra quantas questões foram acertadas (de 00 a 28).</div>
+    </div>
+  </div>`;
+  r.classList.add('visivel');
+  r.scrollIntoView({behavior:'smooth'});
+}
+function salvarProgresso(){try{const estado={respostas,enviado,codigoFinal,dataSalvamento:new Date().toISOString()};localStorage.setItem(CHAVE_STORAGE,JSON.stringify(estado));atualizarRotulo(estado.dataSalvamento);}catch(e){console.error(e)}}
+function carregarProgresso(){try{const dado=localStorage.getItem(CHAVE_STORAGE);if(!dado)return false;const estado=JSON.parse(dado);respostas=estado.respostas||new Array(TOTAL).fill(null);codigoFinal=estado.codigoFinal||null;respostas.forEach((r,i)=>{if(r!==null){const b=document.getElementById(`alt${i}_${r}`);if(b)b.classList.add('selecionada');}});atualizarProgresso();if(estado.enviado){enviado=false;enviar();}atualizarRotulo(estado.dataSalvamento);return true;}catch(e){console.error(e);return false}}
+function atualizarRotulo(iso){if(!iso){document.getElementById('ultimo-salvar').textContent='—';return}const d=new Date(iso);document.getElementById('ultimo-salvar').textContent=`${d.toLocaleDateString('pt-BR')} às ${d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`;}
+function mostrarToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('visivel');setTimeout(()=>t.classList.remove('visivel'),2200)}
+function exportarProgresso(){const dado=localStorage.getItem(CHAVE_STORAGE);if(!dado){alert('Ainda não há progresso para exportar.');return}const blob=new Blob([dado],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');const data=new Date().toLocaleDateString('pt-BR').replace(/\//g,'-');a.href=url;a.download=`progresso_simulado_ciencias_cap5e6_${data}.json`;a.click();URL.revokeObjectURL(url);mostrarToast('📥 Progresso exportado!')}
+function importarProgresso(event){const arquivo=event.target.files[0];if(!arquivo)return;const reader=new FileReader();reader.onload=function(e){try{JSON.parse(e.target.result);if(confirm('Isso vai substituir o progresso atual. Continuar?')){localStorage.setItem(CHAVE_STORAGE,e.target.result);mostrarToast('📤 Progresso importado!');setTimeout(()=>window.location.reload(),800)}}catch(err){alert('Arquivo inválido.')}};reader.readAsText(arquivo);event.target.value=''}
+function zerarProgresso(){if(!confirm('Tem certeza? Todo o progresso será apagado e a página recarrega.'))return;localStorage.removeItem(CHAVE_STORAGE);mostrarToast('🗑️ Progresso apagado!');setTimeout(()=>window.location.reload(),800)}
+
+render();
+carregarProgresso();
+</script>
+</body>
+</html>

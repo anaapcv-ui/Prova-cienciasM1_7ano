@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌿 Resumo — Reino Plantae (Caps. 5 e 6)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f3f8ef;
+  --card: #ffffff;
+  --borda: #d7e8c9;
+  --texto: #1f3325;
+  --texto2: #41573f;
+  --texto3: #7a8d72;
+  --c1: #8bc34a;
+  --c2: #5fa84a;
+  --c3: #2e7d32;
+  --c4: #14532d;
+  --verde-bg: #e7f5e0;
+  --vermelho: #c0392b;
+  --vermelho-bg: #fdeceb;
+  --amarelo: #b8860b;
+  --amarelo-bg: #fdf6e3;
+  --azul: #2670a8;
+  --azul-bg: #eaf3fb;
+  --cinza: #6b7280;
+  --cinza-bg: #eef2ec;
+  --sombra: 0 3px 14px rgba(31,51,37,0.10);
+  --raio: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); font-family: 'Nunito', sans-serif; color: var(--texto); min-height: 100vh; padding-bottom: 40px; }
+
+/* HEADER */
+.header {
+  background: linear-gradient(180deg, var(--c3) 0%, var(--c4) 100%);
+  color: #f0f7ec; padding: 26px 20px 30px; text-align: center; position: relative; overflow: hidden;
+}
+.header .camadas { position:absolute; left:0; right:0; bottom:0; height:10px; background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3), var(--c2), var(--c1)); }
+.header h1 { font-family: 'Fredoka', sans-serif; font-size: clamp(21px, 5vw, 31px); font-weight: 700; margin-bottom: 4px; position: relative; }
+.header p { font-size: 13.5px; opacity: 0.88; position: relative; }
+.header .emoji-row { font-size: 22px; letter-spacing: 6px; margin-bottom: 6px; }
+
+/* PAINEL SALVAR */
+.painel-salvar { max-width: 860px; margin: 14px auto 0; padding: 0 16px; }
+.painel-salvar-inner {
+  background: var(--card); border: 2px solid var(--borda); border-radius: 12px; padding: 10px 15px;
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+  font-size: 0.86em; box-shadow: var(--sombra);
+}
+.info-salvar { color: var(--texto2); flex: 1; min-width: 200px; }
+.info-salvar b { color: var(--c3); }
+.info-salvar .auto-salvo::before { content: "💾 "; }
+.botoes-salvar { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn-salvar { background: var(--verde-bg); border: 1.5px solid var(--c2); color: var(--c4); padding: 6px 13px; border-radius: 18px; cursor: pointer; font-size: 0.82em; font-weight: 800; transition: all 0.2s; font-family: inherit; }
+.btn-salvar:hover { background: var(--c2); color: #fff; transform: translateY(-1px); }
+.btn-salvar.zerar { border-color: #e0a9a3; color: var(--vermelho); background: var(--vermelho-bg); }
+.btn-salvar.zerar:hover { background: var(--vermelho); color: #fff; }
+
+/* TABS */
+.tabs { max-width: 860px; margin: 16px auto 0; padding: 0 16px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.tab-btn {
+  background: var(--card); border: 2px solid var(--borda); color: var(--texto2);
+  padding: 9px 16px; border-radius: 22px; cursor: pointer; font-size: 13px; font-weight: 800;
+  transition: all 0.2s; font-family: inherit;
+}
+.tab-btn:hover { border-color: var(--c2); transform: translateY(-1px); }
+.tab-btn.ativo { background: var(--c3); color: white; border-color: var(--c3); box-shadow: 0 4px 12px rgba(46,125,50,0.3); }
+
+/* CONTENT */
+.content { max-width: 860px; margin: 18px auto 0; padding: 0 16px; }
+.tab-panel { display: none; animation: surgir 0.4s ease; }
+.tab-panel.ativo { display: block; }
+@keyframes surgir { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+/* SEÇÃO TÍTULO */
+.secao-faixa {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+  background: linear-gradient(135deg, var(--c2), var(--c4)); color: #f0f7ec;
+  padding: 14px 18px; border-radius: var(--raio); box-shadow: var(--sombra);
+}
+.secao-faixa .ico { font-size: 30px; }
+.secao-faixa .tit { font-family: 'Fredoka', sans-serif; font-size: 19px; font-weight: 600; }
+.secao-faixa .sub { font-size: 12.5px; opacity: 0.9; }
+
+/* MINI CARDS */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.mini-card { background: var(--card); border: 1px solid var(--borda); border-left: 5px solid var(--c2); border-radius: 12px; padding: 14px 16px; box-shadow: var(--sombra); }
+.mini-card h4 { font-family: 'Fredoka', sans-serif; font-size: 15px; color: var(--c4); margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+.mini-card p, .mini-card li { font-size: 13.5px; color: var(--texto2); line-height: 1.6; }
+.mini-card ul { padding-left: 18px; margin-top: 4px; }
+.mini-card li { margin-bottom: 3px; }
+.mini-card strong { color: var(--c4); }
+
+/* POST-IT */
+.postit {
+  background: #fff8d6; border-radius: 6px; padding: 14px 16px 14px 20px; margin-bottom: 14px;
+  position: relative; box-shadow: 0 3px 10px rgba(184,134,11,0.18); font-size: 13.5px; color: #5a4a10; line-height: 1.6;
+  transform: rotate(-0.6deg);
+}
+.postit::before { content: "📌 DICA DE PROVA"; display: block; font-weight: 800; font-size: 11px; letter-spacing: 1px; color: var(--amarelo); margin-bottom: 5px; }
+.postit strong { color: #7a5c00; }
+
+/* PEGADINHA */
+.pegadinha {
+  background: var(--vermelho-bg); border: 1.5px solid #e7a9a3; border-radius: 12px;
+  padding: 13px 16px; margin-bottom: 14px; font-size: 13.5px; color: #7a241c; line-height: 1.6;
+}
+.pegadinha::before { content: "⚠️ CUIDADO COM A PEGADINHA"; display: block; font-weight: 800; font-size: 11px; letter-spacing: 1px; color: var(--vermelho); margin-bottom: 5px; }
+.pegadinha strong { color: var(--vermelho); }
+
+/* FLIP CARDS */
+.flip-titulo { font-family:'Fredoka',sans-serif; font-size: 15px; color: var(--c4); margin: 6px 0 10px; }
+.flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 11px; margin-bottom: 14px; }
+.flip-wrap { perspective: 900px; height: 150px; cursor: pointer; }
+.flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.5s; transform-style: preserve-3d; }
+.flip-wrap:hover .flip-inner, .flip-wrap.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-front, .flip-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: var(--sombra); }
+.flip-front { background: linear-gradient(135deg, var(--c2), var(--c4)); color: #fff; }
+.flip-front .flip-icon { font-size: 30px; margin-bottom: 8px; }
+.flip-front h5 { font-family: 'Fredoka', sans-serif; font-size: 14px; }
+.flip-front .hint { font-size: 10px; opacity: 0.8; margin-top: 8px; }
+.flip-back { background: var(--card); border: 2px solid var(--c2); transform: rotateY(180deg); }
+.flip-back p { font-size: 12.5px; color: var(--texto2); line-height: 1.5; }
+.flip-back strong { color: var(--c4); }
+
+/* TABELA COMPARATIVA */
+.tabela-wrap { overflow-x: auto; margin-bottom: 14px; border-radius: 12px; box-shadow: var(--sombra); }
+table.comp { width: 100%; border-collapse: collapse; background: var(--card); font-size: 13px; min-width: 480px; }
+table.comp th { background: var(--c3); color: #fff; padding: 10px 8px; text-align: left; font-weight: 800; font-size: 12px; }
+table.comp td { padding: 9px 8px; border-bottom: 1px solid var(--cinza-bg); color: var(--texto2); line-height: 1.4; }
+table.comp tr:nth-child(even) td { background: #f8fbf5; }
+table.comp td:first-child { font-weight: 800; color: var(--c4); }
+
+/* GLOSSÁRIO */
+.glos-item { background: var(--card); border: 1px solid var(--borda); border-radius: 10px; padding: 11px 15px; margin-bottom: 8px; box-shadow: var(--sombra); }
+.glos-item b { color: var(--c3); font-family:'Fredoka',sans-serif; }
+.glos-item span { color: var(--texto2); font-size: 13.5px; }
+
+/* TOAST */
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--c4); color: white; padding: 12px 22px; border-radius: 30px; font-weight: 700; font-size: 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.25); opacity: 0; transition: all 0.3s; z-index: 999; }
+.toast.visivel { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+@media (max-width:480px){ .flip-wrap{height:160px} .secao-faixa .tit{font-size:17px} }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="emoji-row">🌸🌳🌿🌱</div>
+  <h1>Resumo — Jardim em Camadas</h1>
+  <p>Reino Plantae • Cap. 5 (Briófitas e Pteridófitas) e Cap. 6 (Gimnospermas e Angiospermas) • Ciências 7º ano</p>
+  <div class="camadas"></div>
+</div>
+
+<div class="painel-salvar">
+  <div class="painel-salvar-inner">
+    <div class="info-salvar">
+      <span class="auto-salvo">Suas cartas viradas e a aba atual ficam salvas neste navegador.</span><br>
+      Último salvamento: <b id="ultimo-salvar">—</b>
+    </div>
+    <div class="botoes-salvar">
+      <button class="btn-salvar" onclick="exportarProgresso()">📥 Exportar</button>
+      <button class="btn-salvar" onclick="document.getElementById('input-importar').click()">📤 Importar</button>
+      <button class="btn-salvar zerar" onclick="zerarProgresso()">🗑️ Zerar tudo</button>
+      <input type="file" id="input-importar" accept="application/json" style="display:none" onchange="importarProgresso(event)">
+    </div>
+  </div>
+</div>
+
+<div class="tabs" id="tabs">
+  <button class="tab-btn ativo" data-tab="visao" onclick="showTab('visao')">🗺️ Visão Geral</button>
+  <button class="tab-btn" data-tab="briofitas" onclick="showTab('briofitas')">🌱 Briófitas</button>
+  <button class="tab-btn" data-tab="pteridofitas" onclick="showTab('pteridofitas')">🌿 Pteridófitas</button>
+  <button class="tab-btn" data-tab="gimnospermas" onclick="showTab('gimnospermas')">🌲 Gimnospermas</button>
+  <button class="tab-btn" data-tab="angiospermas" onclick="showTab('angiospermas')">🌸 Angiospermas</button>
+  <button class="tab-btn" data-tab="glossario" onclick="showTab('glossario')">📖 Glossário</button>
+</div>
+
+<div class="content">
+
+  <!-- VISÃO GERAL -->
+  <div class="tab-panel ativo" id="visao">
+    <div class="secao-faixa"><div class="ico">🗺️</div><div><div class="tit">Da Água à Terra: a Conquista Verde</div><div class="sub">Como as plantas saíram da água e dominaram o planeta</div></div></div>
+
+    <div class="grid">
+      <div class="mini-card">
+        <h4>🌊 O ponto de partida</h4>
+        <p>As plantas evoluíram das <strong>algas verdes</strong>, que viviam em águas rasas há mais de 500 milhões de anos. Mudanças químicas nas células evitaram o ressecamento e permitiram a vida em terra firme.</p>
+      </div>
+      <div class="mini-card">
+        <h4>🔑 Os 4 critérios de classificação</h4>
+        <ul>
+          <li>Vasos condutores de seiva? (sim/não)</li>
+          <li>Depende de água para reprodução?</li>
+          <li>Tem estróbilos e sementes?</li>
+          <li>Tem flores, sementes e frutos?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="flip-titulo">🃏 As camadas do jardim (passe o mouse ou toque para virar)</div>
+    <div class="flip-grid">
+      <div class="flip-wrap" data-flip="v1"><div class="flip-inner">
+        <div class="flip-front"><div class="flip-icon">🌱</div><h5>BRIÓFITAS</h5><div class="hint">toque ↗</div></div>
+        <div class="flip-back"><p><strong>Musgos.</strong> Sem vasos, sem semente, sem flor. Minúsculas. Dependem de água.</p></div>
+      </div></div>
+      <div class="flip-wrap" data-flip="v2"><div class="flip-inner">
+        <div class="flip-front"><div class="flip-icon">🌿</div><h5>PTERIDÓFITAS</h5><div class="hint">toque ↗</div></div>
+        <div class="flip-back"><p><strong>Samambaias.</strong> 1ªs com vasos. Sem semente, sem flor. Dependem de água.</p></div>
+      </div></div>
+      <div class="flip-wrap" data-flip="v3"><div class="flip-inner">
+        <div class="flip-front"><div class="flip-icon">🌲</div><h5>GIMNOSPERMAS</h5><div class="hint">toque ↗</div></div>
+        <div class="flip-back"><p><strong>Pinheiros.</strong> Semente NUA (sem fruto). NÃO dependem de água. Estróbilos.</p></div>
+      </div></div>
+      <div class="flip-wrap" data-flip="v4"><div class="flip-inner">
+        <div class="flip-front"><div class="flip-icon">🌸</div><h5>ANGIOSPERMAS</h5><div class="hint">toque ↗</div></div>
+        <div class="flip-back"><p><strong>Frutíferas.</strong> Flores E frutos (exclusivo!). Semente dentro do fruto.</p></div>
+      </div></div>
+    </div>
+
+    <div class="flip-titulo">📊 Tabela-mestra dos 4 grupos</div>
+    <div class="tabela-wrap">
+      <table class="comp">
+        <tr><th>Grupo</th><th>Vasos?</th><th>Água p/ reprodução?</th><th>Semente?</th><th>Flor e fruto?</th><th>Exemplo</th></tr>
+        <tr><td>Briófitas</td><td>❌ Não</td><td>✅ Sim</td><td>❌ Não</td><td>❌ Não</td><td>Musgos, hepáticas</td></tr>
+        <tr><td>Pteridófitas</td><td>✅ Sim</td><td>✅ Sim</td><td>❌ Não</td><td>❌ Não</td><td>Samambaias, avencas</td></tr>
+        <tr><td>Gimnospermas</td><td>✅ Sim</td><td>❌ Não</td><td>✅ Nua</td><td>❌ Não</td><td>Pinheiros, sequoias</td></tr>
+        <tr><td>Angiospermas</td><td>✅ Sim</td><td>❌ Não</td><td>✅ No fruto</td><td>✅ Sim</td><td>Roseira, mangueira</td></tr>
+      </table>
+    </div>
+
+    <div class="postit">A evolução vai <strong>somando novidades</strong>: vasos (pteridófitas) → sementes (gimnospermas) → flores e frutos (angiospermas). Decore essa ordem crescente: é o esqueleto de quase toda questão de cladograma!</div>
+  </div>
+
+  <!-- BRIÓFITAS -->
+  <div class="tab-panel" id="briofitas">
+    <div class="secao-faixa"><div class="ico">🌱</div><div><div class="tit">Briófitas — o tapete verde</div><div class="sub">As primeiras plantas terrestres</div></div></div>
+
+    <div class="grid">
+      <div class="mini-card"><h4>📋 Características</h4><ul>
+        <li><strong>Avasculares</strong> (sem vasos condutores)</li>
+        <li>Pequeninas (poucos cm)</li>
+        <li>Água passa por <strong>osmose e difusão</strong>, célula a célula</li>
+        <li>Vivem em locais úmidos e sombreados</li>
+        <li>Ex.: musgos e hepáticas</li>
+      </ul></div>
+      <div class="mini-card"><h4>🧩 Estruturas (não verdadeiras)</h4><ul>
+        <li><strong>Rizoides</strong> → função de raiz</li>
+        <li><strong>Cauloide</strong> → função de caule</li>
+        <li><strong>Filoides</strong> → função de folha</li>
+      </ul><p style="margin-top:6px">Origem da palavra: <em>brýon</em> (musgo) + <em>phytón</em> (planta).</p></div>
+      <div class="mini-card"><h4>🌍 Importância</h4><ul>
+        <li>Seguram o solo (evitam deslizamentos)</li>
+        <li>Absorvem muita água</li>
+        <li>Formam turfas</li>
+        <li><strong>Bioindicadores</strong> de poluição do ar</li>
+      </ul></div>
+      <div class="mini-card"><h4>🔄 Reprodução</h4><p>Sexuada (dependente de água: o <strong>anterozoide</strong> flagelado nada até a <strong>oosfera</strong>) e assexuada. Tem <strong>alternância de gerações</strong>.</p><p style="margin-top:6px"><strong>Fase duradoura = gametófito</strong> (o tapetinho verde).</p></div>
+    </div>
+
+    <div class="postit"><strong>Bioindicadores:</strong> como os musgos morrem em lugares poluídos, a presença (ou ausência) deles indica a qualidade do ar. Pouco musgo na cidade = ar mais poluído.</div>
+
+    <div class="pegadinha"><strong>Rizoide ≠ raiz.</strong> Briófita NÃO tem raiz, caule e folha verdadeiros — tem estruturas que só lembram essas partes. E cuidado: a fase duradoura aqui é o <strong>gametófito</strong> (nas samambaias é o esporófito!).</div>
+  </div>
+
+  <!-- PTERIDÓFITAS -->
+  <div class="tab-panel" id="pteridofitas">
+    <div class="secao-faixa"><div class="ico">🌿</div><div><div class="tit">Pteridófitas — o salto dos vasos</div><div class="sub">As primeiras plantas vasculares</div></div></div>
+
+    <div class="grid">
+      <div class="mini-card"><h4>📋 Características</h4><ul>
+        <li><strong>Vasculares</strong> (1ªs a ter vasos de seiva!)</li>
+        <li>Maiores que as briófitas</li>
+        <li>Têm raiz, caule e folha <strong>verdadeiros</strong></li>
+        <li>Caule = <strong>rizoma</strong> (subterrâneo, horizontal)</li>
+        <li><strong>Cutícula</strong> (camada que evita perda de água)</li>
+        <li>Ex.: samambaias, avencas, cavalinhas, licopódios</li>
+      </ul></div>
+      <div class="mini-card"><h4>🔄 Reprodução</h4><ul>
+        <li>Ainda <strong>depende de água</strong></li>
+        <li>Tem alternância de gerações</li>
+        <li><strong>Fase duradoura = esporófito</strong> (as folhas da samambaia)</li>
+        <li><strong>Soros</strong> atrás das folhas produzem os esporos</li>
+        <li>Gametófito fica escondido no solo (não visível)</li>
+      </ul></div>
+    </div>
+
+    <div class="postit"><strong>Macete do rizoma:</strong> o caule da samambaia cresce deitado e embaixo da terra. Por isso muita gente confunde com raiz — mas é caule!</div>
+
+    <div class="pegadinha"><strong>Não produzem flores, frutos ou sementes.</strong> Mesmo sendo vasculares e maiores, as pteridófitas ainda precisam de água para reprodução, igual às briófitas. O que mudou foi o aparecimento dos <strong>vasos condutores</strong>.</div>
+  </div>
+
+  <!-- GIMNOSPERMAS -->
+  <div class="tab-panel" id="gimnospermas">
+    <div class="secao-faixa"><div class="ico">🌲</div><div><div class="tit">Gimnospermas — a semente nua</div><div class="sub">As primeiras a não depender de água</div></div></div>
+
+    <div class="grid">
+      <div class="mini-card"><h4>📋 Características</h4><ul>
+        <li>Produzem <strong>sementes nuas</strong> (sem fruto)</li>
+        <li><strong>NÃO dependem de água</strong> para reprodução</li>
+        <li>Polinização pelo <strong>vento</strong></li>
+        <li>Vasos + caule lenhoso → grande porte (sequoias!)</li>
+        <li>Clima frio/temperado; folhas em agulha</li>
+        <li>Ex.: pinheiros, araucária, ginkgo, sequoia</li>
+      </ul></div>
+      <div class="mini-card"><h4>🌰 Reprodução (pinheiro-do-paraná)</h4><ul>
+        <li><strong>Cones masculinos</strong> → grãos de pólen</li>
+        <li><strong>Cones femininos</strong> → óvulos</li>
+        <li>Vento leva o pólen → <strong>tubo polínico</strong> → fecundação</li>
+        <li><strong>Pinha</strong> = cone feminino cheio de sementes (pinhões)</li>
+      </ul></div>
+    </div>
+
+    <div class="postit"><strong>Origem da palavra:</strong> <em>gymnós</em> = nu + <em>spérma</em> = semente → "semente nua". Se lembrar disso, nunca mais erra a diferença para angiosperma!</div>
+
+    <div class="pegadinha"><strong>Pinha NÃO é fruto e pinhão NÃO é fruto.</strong> A pinha é o estróbilo (cone) feminino; o pinhão é a <strong>semente</strong>. Gimnosperma não tem fruto — fruto é só da angiosperma!</div>
+  </div>
+
+  <!-- ANGIOSPERMAS -->
+  <div class="tab-panel" id="angiospermas">
+    <div class="secao-faixa"><div class="ico">🌸</div><div><div class="tit">Angiospermas — flores e frutos</div><div class="sub">O grupo com mais espécies do planeta</div></div></div>
+
+    <div class="grid">
+      <div class="mini-card"><h4>📋 Características</h4><ul>
+        <li>Exclusivas: <strong>flores e frutos</strong></li>
+        <li>Maior nº de espécies; todos os ambientes</li>
+        <li>Semente <strong>protegida dentro do fruto</strong></li>
+        <li>Origem: <em>aggeîon</em> (vaso/fruto) + <em>spérma</em> (semente)</li>
+      </ul></div>
+      <div class="mini-card"><h4>🌱 Órgãos vegetativos</h4><ul>
+        <li><strong>Raiz</strong>: fixa + absorve água/sais (tem coifa)</li>
+        <li><strong>Caule</strong>: sustenta + conduz seiva</li>
+        <li><strong>Folha</strong>: fotossíntese, respiração, transpiração (estômatos)</li>
+      </ul></div>
+      <div class="mini-card"><h4>🌼 Reprodução sexuada</h4><ul>
+        <li><strong>Estame</strong> (masculino): antera faz o pólen</li>
+        <li><strong>Carpelo</strong> (feminino): estigma, estilete, ovário</li>
+        <li>Polinização → tubo polínico → fecundação</li>
+        <li><strong>Óvulo → semente</strong> e <strong>ovário → fruto</strong></li>
+      </ul></div>
+      <div class="mini-card"><h4>💧 Vasos condutores</h4><ul>
+        <li><strong>Xilema</strong>: seiva bruta (água + sais), sobe da raiz</li>
+        <li><strong>Floema</strong>: seiva elaborada (açúcares), desce da folha</li>
+      </ul></div>
+    </div>
+
+    <div class="flip-titulo">🃏 Tipos de fruto (toque para virar)</div>
+    <div class="flip-grid">
+      <div class="flip-wrap" data-flip="a1"><div class="flip-inner">
+        <div class="flip-front"><div class="flip-icon">🍑</div><h5>FRUTO CARNOSO</h5><div class="hint">toque ↗</div></div>
+        <div class="flip-back"><p>Polpa suculenta. Ex.: laranja, mamão, pêssego (caroço = 1 semente).</p></div>
+      </div></div>
+      <div class="flip-wrap" data-flip="a2"><div class="flip-inner">
+        <div class="flip-front"><div class="flip-icon">🫘</div><h5>FRUTO SECO</h5><div class="hint">toque ↗</div></div>
+        <div class="flip-back"><p>Pericarpo não suculento. Ex.: vagem do feijão, arroz.</p></div>
+      </div></div>
+      <div class="flip-wrap" data-flip="a3"><div class="flip-inner">
+        <div class="flip-front"><div class="flip-icon">🍌</div><h5>PARTENOCÁRPICO</h5><div class="hint">toque ↗</div></div>
+        <div class="flip-back"><p>Fruto SEM semente, sem fecundação. Ex.: banana.</p></div>
+      </div></div>
+      <div class="flip-wrap" data-flip="a4"><div class="flip-inner">
+        <div class="flip-front"><div class="flip-icon">🍓</div><h5>PSEUDOFRUTO</h5><div class="hint">toque ↗</div></div>
+        <div class="flip-back"><p>Não vem do ovário. Ex.: caju, maçã, morango, abacaxi.</p></div>
+      </div></div>
+    </div>
+
+    <div class="postit"><strong>A "fórmula mágica" da fecundação:</strong> óvulo vira <strong>semente</strong>, ovário vira <strong>fruto</strong>. Essa transformação cai em quase toda prova de angiospermas!</div>
+
+    <div class="pegadinha"><strong>Respiração ≠ fotossíntese.</strong> A planta respira o tempo todo (dia e noite); a fotossíntese só ocorre com luz. E <strong>pseudofruto</strong> (caju, maçã, morango) não vem do ovário — não é fruto verdadeiro!</div>
+  </div>
+
+  <!-- GLOSSÁRIO -->
+  <div class="tab-panel" id="glossario">
+    <div class="secao-faixa"><div class="ico">📖</div><div><div class="tit">Glossário do Jardim</div><div class="sub">As palavras que mais aparecem na prova</div></div></div>
+    <div class="glos-item"><b>Avascular</b> — <span>Sem vasos condutores de seiva (briófitas).</span></div>
+    <div class="glos-item"><b>Vascular</b> — <span>Com vasos condutores de seiva (pteridófitas, gimnospermas, angiospermas).</span></div>
+    <div class="glos-item"><b>Osmose</b> — <span>Passagem de água por uma membrana seletiva.</span></div>
+    <div class="glos-item"><b>Difusão</b> — <span>Passagem de sais minerais por uma membrana seletiva.</span></div>
+    <div class="glos-item"><b>Rizoide / Cauloide / Filoide</b> — <span>Estruturas das briófitas que lembram raiz, caule e folha (mas não são verdadeiros).</span></div>
+    <div class="glos-item"><b>Rizoma</b> — <span>Caule subterrâneo e horizontal das pteridófitas.</span></div>
+    <div class="glos-item"><b>Soros</b> — <span>Estruturas escuras atrás das folhas da samambaia, onde se formam os esporos.</span></div>
+    <div class="glos-item"><b>Alternância de gerações</b> — <span>Revezamento entre a fase gametófito (gametas) e a fase esporófito (esporos).</span></div>
+    <div class="glos-item"><b>Anterozoide / Oosfera</b> — <span>Gameta masculino (com flagelo) / gameta feminino.</span></div>
+    <div class="glos-item"><b>Estróbilo (cone)</b> — <span>Estrutura reprodutora das gimnospermas, feita de folhas modificadas.</span></div>
+    <div class="glos-item"><b>Polinização</b> — <span>Transporte do grão de pólen até a estrutura feminina.</span></div>
+    <div class="glos-item"><b>Tubo polínico</b> — <span>Canal que o grão de pólen forma para chegar ao óvulo.</span></div>
+    <div class="glos-item"><b>Pinha / Pinhão</b> — <span>Cone feminino cheio de sementes / a própria semente do pinheiro.</span></div>
+    <div class="glos-item"><b>Xilema / Floema</b> — <span>Vaso da seiva bruta (água+sais) / vaso da seiva elaborada (açúcares).</span></div>
+    <div class="glos-item"><b>Estômatos</b> — <span>Pequenas estruturas da folha que fazem trocas gasosas e transpiração.</span></div>
+    <div class="glos-item"><b>Fruto partenocárpico</b> — <span>Fruto que se forma sem fecundação, sem sementes (ex.: banana).</span></div>
+    <div class="glos-item"><b>Pseudofruto</b> — <span>Estrutura comestível que não vem do ovário (ex.: caju, maçã, morango).</span></div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CHAVE_STORAGE = 'kit_ciencias_cap5e6_resumo_v1';
+let abaAtual = 'visao';
+let cartasViradas = [];
+
+function showTab(id) {
+  abaAtual = id;
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('ativo'));
+  document.getElementById(id).classList.add('ativo');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('ativo', b.dataset.tab === id));
+  salvarProgresso();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+document.querySelectorAll('.flip-wrap').forEach(w => {
+  w.addEventListener('click', () => {
+    w.classList.toggle('flipped');
+    const id = w.dataset.flip;
+    if (w.classList.contains('flipped')) { if (!cartasViradas.includes(id)) cartasViradas.push(id); }
+    else { cartasViradas = cartasViradas.filter(c => c !== id); }
+    salvarProgresso();
+  });
+});
+
+function salvarProgresso() {
+  try {
+    const estado = { abaAtual, cartasViradas, dataSalvamento: new Date().toISOString() };
+    localStorage.setItem(CHAVE_STORAGE, JSON.stringify(estado));
+    atualizarRotuloUltimoSalvar(estado.dataSalvamento);
+  } catch(e) { console.error(e); }
+}
+
+function carregarProgresso() {
+  try {
+    const dado = localStorage.getItem(CHAVE_STORAGE);
+    if (!dado) return false;
+    const estado = JSON.parse(dado);
+    cartasViradas = estado.cartasViradas || [];
+    cartasViradas.forEach(id => { const w = document.querySelector(`[data-flip="${id}"]`); if (w) w.classList.add('flipped'); });
+    if (estado.abaAtual) showTabSilent(estado.abaAtual);
+    atualizarRotuloUltimoSalvar(estado.dataSalvamento);
+    return true;
+  } catch(e) { console.error(e); return false; }
+}
+
+function showTabSilent(id) {
+  abaAtual = id;
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('ativo'));
+  document.getElementById(id).classList.add('ativo');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('ativo', b.dataset.tab === id));
+}
+
+function atualizarRotuloUltimoSalvar(iso) {
+  if (!iso) { document.getElementById('ultimo-salvar').textContent = '—'; return; }
+  const d = new Date(iso);
+  document.getElementById('ultimo-salvar').textContent = `${d.toLocaleDateString('pt-BR')} às ${d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`;
+}
+
+function mostrarToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('visivel'); setTimeout(()=>t.classList.remove('visivel'),2200); }
+
+function exportarProgresso() {
+  const dado = localStorage.getItem(CHAVE_STORAGE);
+  if (!dado) { alert('Ainda não há nada salvo. Navegue pelas abas ou vire uma carta primeiro.'); return; }
+  const blob = new Blob([dado], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const data = new Date().toLocaleDateString('pt-BR').replace(/\//g,'-');
+  a.href = url; a.download = `progresso_resumo_ciencias_cap5e6_${data}.json`; a.click();
+  URL.revokeObjectURL(url);
+  mostrarToast('📥 Progresso exportado!');
+}
+
+function importarProgresso(event) {
+  const arquivo = event.target.files[0];
+  if (!arquivo) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try { JSON.parse(e.target.result);
+      if (confirm('Isso vai substituir o estado atual pelo do arquivo. Continuar?')) {
+        localStorage.setItem(CHAVE_STORAGE, e.target.result);
+        mostrarToast('📤 Progresso importado!');
+        setTimeout(()=>window.location.reload(),800);
+      }
+    } catch(err) { alert('Arquivo inválido. Use um arquivo exportado anteriormente.'); }
+  };
+  reader.readAsText(arquivo);
+  event.target.value = '';
+}
+
+function zerarProgresso() {
+  if (!confirm('Tem certeza? Isso vai apagar o estado salvo e recarregar a página.')) return;
+  localStorage.removeItem(CHAVE_STORAGE);
+  mostrarToast('🗑️ Progresso apagado!');
+  setTimeout(()=>window.location.reload(),800);
+}
+
+carregarProgresso();
+</script>
+</body>
+</html>
